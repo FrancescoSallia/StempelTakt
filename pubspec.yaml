@@ -1,0 +1,56 @@
+name: stempeltakt
+description: StempelTakt – Zeiterfassung mit Rundung, Verdienstberechnung, Kalender, PDF-Export und Sprachsteuerung (offline, Deutsch & Englisch).
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+  flutter: '>=3.27.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State Management
+  flutter_riverpod: ^2.6.1
+
+  # Lokale Offline-Datenbank (SQLite)
+  drift: ^2.20.3
+  drift_flutter: ^0.2.0
+
+  # PDF-Export (lokal) & Teilen-Dialog
+  pdf: ^3.11.1
+  printing: ^5.13.1
+
+  # Sprachsteuerung
+  speech_to_text: ^7.0.0
+
+  # Versionsanzeige im „Über“-Bereich
+  package_info_plus: ^8.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  build_runner: ^2.4.13
+  drift_dev: ^2.20.3
+  flutter_launcher_icons: ^0.14.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/fonts/   # Roboto (Apache-2.0) – wird für den PDF-Export eingebettet (€, Umlaute)
+
+# App-Icon aus dem Logo erzeugen:  dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/images/app_icon.png
+  remove_alpha_ios: true
+  # Das adaptive Android-Icon liegt als Vektor in res/drawable.
+  # Nur die iOS- und klassischen Android-Größen werden hier erzeugt.
