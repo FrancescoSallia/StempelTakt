@@ -30,7 +30,7 @@
 | :---: | :---: | :---: | :---: |
 | [![Startseite mit Stempelknopf](screenshots/stempeln.png)](screenshots/stempeln.png) | [![Kalender mit Arbeitstagen](screenshots/kalender.png)](screenshots/kalender.png) | [![Wochenbericht mit Überstunden](screenshots/auswertung.png)](screenshots/auswertung.png) | [![Arbeitsprofil und Einstellungen](screenshots/einstellungen.png)](screenshots/einstellungen.png) |
 
-Die Vorschauen zeigen die Flutter-Ansichten mit Beispieldaten. Ein Klick öffnet das Bild in voller Größe. [Eigene Screenshots einsetzen](screenshots/README.md)
+Die Vorschauen zeigen die Flutter-Ansichten mit Beispieldaten. Ein Klick öffnet das Bild in voller Größe.
 
 ## Erste Schritte
 
