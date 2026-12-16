@@ -28,7 +28,7 @@ dependencies:
   speech_to_text: ^7.0.0
 
   # Versionsanzeige im „Über“-Bereich
-  package_info_plus: ^8.0.0
+  package_info_plus: ^10.2.2
 
 dev_dependencies:
   flutter_test:
