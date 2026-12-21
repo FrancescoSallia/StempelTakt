@@ -1,3 +1,5 @@
+import '../team/team_forms.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -56,8 +58,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     currency = initial.profile.currency;
     enteredRate = initial.hourlyRate;
     rate = TextEditingController(
-        text: formatNumber(initial.hourlyRate, initial.language,
-            decimals: currency.decimals, grouping: false));
+      text: formatNumber(
+        initial.hourlyRate,
+        initial.language,
+        decimals: currency.decimals,
+        grouping: false,
+      ),
+    );
     type = initial.profile.rateType;
     companies = [...initial.profile.companies];
     categories = [...initial.profile.categories];
@@ -80,8 +87,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final label = custom.text.trim();
     if (label.isEmpty) return;
     setState(() {
-      duplicate = {...ShiftCategory.values, ...categories}
-          .any((c) => c != editing && s.categoryLabel(c).toLowerCase() == label.toLowerCase());
+      duplicate = {
+        ...ShiftCategory.values,
+        ...categories,
+      }.any((c) => c != editing && s.categoryLabel(c).toLowerCase() == label.toLowerCase());
       if (!duplicate) {
         final replacement = ShiftCategory.custom(label);
         final previous = editing;
@@ -107,8 +116,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     setState(() {
       currency = selected;
       if (enteredRate != null) {
-        rate.text = formatNumber(enteredRate!, initial.language,
-            decimals: selected.decimals, grouping: false);
+        rate.text = formatNumber(
+          enteredRate!,
+          initial.language,
+          decimals: selected.decimals,
+          grouping: false,
+        );
       }
     });
   }
@@ -139,7 +152,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             rateType: type,
             currency: currency,
             companies: List.unmodifiable(companies),
-            categories: List.unmodifiable(categories));
+            categories: List.unmodifiable(categories),
+          );
     setState(() => saving = true);
     try {
       await ref
@@ -159,24 +173,33 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final s = ref.watch(stringsProvider);
 
     return Scaffold(
-        appBar: AppBar(title: Text(widget.setup ? s.setupTitle : s.profileTitle), actions: [
+      appBar: AppBar(
+        title: Text(widget.setup ? s.setupTitle : s.profileTitle),
+        actions: [
           if (widget.setup)
             TextButton(
-                key: const Key('setup-skip'),
-                onPressed: saving ? null : () => finish(skip: true),
-                child: Text(s.skip))
-        ]),
-        body: ListView(padding: const EdgeInsets.all(16), children: [
+              key: const Key('setup-skip'),
+              onPressed: saving ? null : () => finish(skip: true),
+              child: Text(s.skip),
+            ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
           if (widget.setup)
             Padding(padding: const EdgeInsets.only(bottom: 16), child: Text(s.setupHelp)),
           if (widget.setup) ...[
+            const ModeSwitch(),
             SectionCard(title: s.navPunch, child: Text(s.sessionHelp)),
             const SizedBox(height: 12),
           ],
           SectionCard(
-              title: s.profileDetails,
-              subtitle: s.historyHelp,
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            title: s.profileDetails,
+            subtitle: s.historyHelp,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
                 EntryField(controller: name, label: s.profileName),
                 const SizedBox(height: 16),
                 DropdownButtonFormField<AppCurrency>(
@@ -188,144 +211,183 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   items: [
                     for (final option in AppCurrency.values)
                       DropdownMenuItem(
-                          value: option,
-                          child: Text('${option.code} · ${s.currencyName(option)}',
-                              overflow: TextOverflow.ellipsis)),
+                        value: option,
+                        child: Text(
+                          '${option.code} · ${s.currencyName(option)}',
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                   ],
                   onChanged: saving ? null : changeCurrency,
                 ),
                 if (currency != initial.profile.currency)
                   Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: Text(s.currencyHelp, style: Theme.of(context).textTheme.bodySmall)),
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(s.currencyHelp, style: Theme.of(context).textTheme.bodySmall),
+                  ),
                 const SizedBox(height: 16),
                 EntryField(
-                    key: const Key('profile-rate'),
-                    controller: rate,
-                    label: '${s.profileRate} (${currency.code})',
-                    currency: currency,
-                    rateLanguage: s.language,
-                    onChanged: (value) =>
-                        setState(() => enteredRate = parseLocalizedDecimal(value)),
-                    error: rate.text.isEmpty ? s.rateInvalid : null),
+                  key: const Key('profile-rate'),
+                  controller: rate,
+                  label: '${s.profileRate} (${currency.code})',
+                  currency: currency,
+                  rateLanguage: s.language,
+                  onChanged: (value) => setState(() => enteredRate = parseLocalizedDecimal(value)),
+                  error: rate.text.isEmpty ? s.rateInvalid : null,
+                ),
                 const SizedBox(height: 6),
                 Text(rateHint(s)),
                 const SizedBox(height: 8),
-                Wrap(spacing: 6, children: [
-                  for (final option in RateType.values)
-                    ChoiceChip(
+                Wrap(
+                  spacing: 6,
+                  children: [
+                    for (final option in RateType.values)
+                      ChoiceChip(
                         showCheckmark: false,
                         label: Text(s.rateTypeLabel(option)),
                         selected: type == option,
-                        onSelected: (_) => setState(() => type = option))
-                ]),
+                        onSelected: (_) => setState(() => type = option),
+                      ),
+                  ],
+                ),
                 Text(s.rateTypeHelp),
-              ])),
+              ],
+            ),
+          ),
           const SizedBox(height: 12),
           SectionCard(
-              title: s.companyLabel,
-              subtitle: s.companyHelp,
-              child: Column(children: [
+            title: s.companyLabel,
+            subtitle: s.companyHelp,
+            child: Column(
+              children: [
                 for (final company in companies)
                   ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.business_outlined),
-                      title: Text(company),
-                      trailing: IconButton(
-                          tooltip: s.removeCompany,
-                          icon: const Icon(Icons.remove_circle_outline),
-                          onPressed: () => setState(() {
-                                companies.remove(company);
-                                duplicateCompany = false;
-                              }))),
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.business_outlined),
+                    title: Text(company),
+                    trailing: IconButton(
+                      tooltip: s.removeCompany,
+                      icon: const Icon(Icons.remove_circle_outline),
+                      onPressed: () => setState(() {
+                        companies.remove(company);
+                        duplicateCompany = false;
+                      }),
+                    ),
+                  ),
+                if (companies.isNotEmpty) const SizedBox(height: 12),
                 EntryField(
-                    controller: companyName,
-                    label: s.companyLabel,
-                    error: duplicateCompany ? s.duplicateCompany : null,
-                    onChanged: (_) => setState(() => duplicateCompany = false),
-                    onSubmitted: (_) => addCompany()),
+                  controller: companyName,
+                  label: s.companyLabel,
+                  error: duplicateCompany ? s.duplicateCompany : null,
+                  onChanged: (_) => setState(() => duplicateCompany = false),
+                  onSubmitted: (_) => addCompany(),
+                ),
+                const SizedBox(height: 12),
                 TextButton.icon(
-                    onPressed: addCompany, icon: const Icon(Icons.add), label: Text(s.addCompany)),
-              ])),
+                  onPressed: addCompany,
+                  icon: const Icon(Icons.add),
+                  label: Text(s.addCompany),
+                ),
+              ],
+            ),
+          ),
           const SizedBox(height: 12),
           SectionCard(
-              title: s.categoryTitle,
-              subtitle: s.categoryHelp,
-              child: Column(children: [
+            title: s.categoryTitle,
+            subtitle: s.categoryHelp,
+            child: Column(
+              children: [
                 for (final c in {...ShiftCategory.values, ...categories})
                   if (ShiftCategory.values.contains(c))
                     CheckboxListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(s.categoryLabel(c)),
-                        value: categories.contains(c),
-                        onChanged: categories.length == 1 && categories.contains(c)
-                            ? null
-                            : (v) => setState(() {
-                                  if (v == true) {
-                                    categories.add(c);
-                                  } else {
-                                    categories.remove(c);
-                                  }
-                                }))
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(s.categoryLabel(c)),
+                      value: categories.contains(c),
+                      onChanged: categories.length == 1 && categories.contains(c)
+                          ? null
+                          : (v) => setState(() {
+                              if (v == true) {
+                                categories.add(c);
+                              } else {
+                                categories.remove(c);
+                              }
+                            }),
+                    )
                   else
                     ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(c.label),
-                        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(c.label),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
                           IconButton(
-                              tooltip: s.edit,
-                              icon: const Icon(Icons.edit_outlined),
-                              onPressed: () {
-                                setState(() {
-                                  editing = c;
-                                  duplicate = false;
-                                  custom.text = c.label;
-                                });
-                                customFocus.requestFocus();
-                              }),
+                            tooltip: s.edit,
+                            icon: const Icon(Icons.edit_outlined),
+                            onPressed: () {
+                              setState(() {
+                                editing = c;
+                                duplicate = false;
+                                custom.text = c.label;
+                              });
+                              customFocus.requestFocus();
+                            },
+                          ),
                           IconButton(
-                              tooltip: s.delete,
-                              icon: const Icon(Icons.delete_outline),
-                              onPressed: categories.length == 1
-                                  ? null
-                                  : () => setState(() {
-                                        categories.remove(c);
-                                        if (editing == c) {
-                                          editing = null;
-                                          custom.clear();
-                                          duplicate = false;
-                                        }
-                                      })),
-                        ])),
+                            tooltip: s.delete,
+                            icon: const Icon(Icons.delete_outline),
+                            onPressed: categories.length == 1
+                                ? null
+                                : () => setState(() {
+                                    categories.remove(c);
+                                    if (editing == c) {
+                                      editing = null;
+                                      custom.clear();
+                                      duplicate = false;
+                                    }
+                                  }),
+                          ),
+                        ],
+                      ),
+                    ),
                 EntryField(
-                    controller: custom,
-                    focusNode: customFocus,
-                    label: editing == null ? s.newCategory : s.editorCategory,
-                    error: duplicate ? s.duplicateCategory : null,
-                    onChanged: (_) => setState(() => duplicate = false),
-                    onSubmitted: (_) => saveCategory()),
-                Wrap(children: [
-                  TextButton.icon(
+                  controller: custom,
+                  focusNode: customFocus,
+                  label: editing == null ? s.newCategory : s.editorCategory,
+                  error: duplicate ? s.duplicateCategory : null,
+                  onChanged: (_) => setState(() => duplicate = false),
+                  onSubmitted: (_) => saveCategory(),
+                ),
+                Wrap(
+                  children: [
+                    TextButton.icon(
                       onPressed: saveCategory,
                       icon: Icon(editing == null ? Icons.add : Icons.check),
-                      label: Text(editing == null ? s.addCategory : s.save)),
-                  if (editing != null)
-                    TextButton(
+                      label: Text(editing == null ? s.addCategory : s.save),
+                    ),
+                    if (editing != null)
+                      TextButton(
                         onPressed: () => setState(() {
-                              editing = null;
-                              custom.clear();
-                              duplicate = false;
-                            }),
-                        child: Text(s.cancel)),
-                ]),
-              ])),
+                          editing = null;
+                          custom.clear();
+                          duplicate = false;
+                        }),
+                        child: Text(s.cancel),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
           const SizedBox(height: 16),
           if (widget.setup) ...[Text(s.overtimeHelp), const SizedBox(height: 16)],
           FilledButton(
-              key: const Key('profile-save'),
-              onPressed: saving || rate.text.isEmpty ? null : () => finish(),
-              child: Text(s.save)),
+            key: const Key('profile-save'),
+            onPressed: saving || rate.text.isEmpty ? null : () => finish(),
+            child: Text(s.save),
+          ),
           const SizedBox(height: 32),
-        ]));
+        ],
+      ),
+    );
   }
 }

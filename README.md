@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/images/logo_full.png" alt="StempelTakt Logo" width="420"/>
 
-  **Arbeitszeit einfach stempeln – offline, auf Deutsch, Englisch und Italienisch, mit Rundung & Verdienstberechnung.**
+  **Arbeitszeit privat und im Team erfassen – offline, auf Deutsch, Englisch und Italienisch, mit Rundung & Verdienstberechnung.**
 
   Flutter · Dart · Riverpod · Drift (SQLite) · Android & iOS
 </div>
@@ -12,6 +12,10 @@
 
 - [Einblick in die App](#einblick-in-die-app)
 - [Erste Schritte](#erste-schritte)
+- [Unternehmermodus](#unternehmermodus)
+  - [Team und Schichten](#team-und-schichten)
+  - [Teamkalender und Berichte](#teamkalender-und-berichte)
+  - [Lokale Sicherung und Zugriff](#lokale-sicherung-und-zugriff)
 - [Stempeln und Schichten bearbeiten](#stempeln-und-schichten-bearbeiten)
 - [Kalender](#kalender)
 - [Überstunden und Spracheingabe](#überstunden-und-spracheingabe)
@@ -37,8 +41,45 @@ Die Vorschauen zeigen die Flutter-Ansichten mit Beispieldaten. Ein Klick öffnet
 ## Erste Schritte
 
 1. Wähle Deutsch, English oder Italiano und lies die AGB, die Datenschutzerklärung und die Berechtigungshinweise. Nach der Zustimmung öffnet sich die Einrichtung.
-2. Trage bei Bedarf deinen Namen für den Bericht, die Währung und den Stundensatz ein. Wähle deine Schichtarten und trage auf Wunsch deine Unternehmen ein. Du kannst diesen Schritt überspringen und das Profil später unter **Einstellungen → Stundensatz → Arbeitsprofil und Unternehmen bearbeiten** bearbeiten.
+2. Wähle Privat oder Unternehmer. Im Privatmodus trage bei Bedarf deinen Namen für den Bericht, die Währung und den Stundensatz ein. Wähle deine Schichtarten und trage auf Wunsch deine Unternehmen ein. Du kannst diesen Schritt überspringen und das Profil später unter **Einstellungen → Stundensatz → Arbeitsprofil und Unternehmen bearbeiten** bearbeiten.
 3. Die kurze Anleitung zeigt die wichtigsten Funktionen. In den Einstellungen kannst du sie erneut starten.
+
+## Unternehmermodus
+
+Unter **Einstellungen → Unternehmer** richtest du einen Betrieb auf diesem Gerät ein. Beim ersten Start ist das auch direkt nach der Zustimmung möglich. Hinterlege Betriebsname, optional deinen Namen für Berichte, Schichtarten, Währung, Lohnvorgabe und Rundung. Das Team hat eine eigene Anleitung, die du in seinen Einstellungen erneut öffnen kannst.
+
+**Beim Update bleibt der Privatmodus aktiv.** Das private Profil, deine Arbeitgeber, vergangene Schichten und ein laufender Timer bleiben erhalten. Ein Wechsel der Ansicht beendet keine Schicht. Deine privaten Arbeitgeber sind unabhängig vom Betrieb. Es gibt keine Konten, Cloud, Gerätekopplung oder Synchronisation. Eine verantwortliche Person verwaltet das Team auf einem Gerät.
+
+### Team und Schichten
+
+1. Lege unter **Team → Mitarbeiter anlegen** Personen mit Namen an. Personalnummer, Rolle, Eintritt, Farbe, Notiz, Standard-Schichtart und Lohn sind optional. Verwende bei gleichen Namen unterschiedliche Personalnummern.
+2. Tippe auf **Schicht starten** oder wähle mehrere Personen über die Kästchen aus. Das Uhrsymbol oben öffnet den Start mit eigener Schichtart und Notiz. Die Übersicht zeigt Beginn, Arbeitsdauer und Pausenstatus. Beim Stoppen während einer Pause endet auch die Pause. Nach einem Neustart berechnet die App die Timer aus den gespeicherten Zeitpunkten.
+3. Über **Schicht eintragen** erfasst du vergangene Zeiten für eine oder mehrere Personen. Wähle bei Nachtarbeit auch das richtige Enddatum. Gib Pausen als Gesamtminuten oder einzelne Zeiträume ein. Eine Zeitüberschneidung bei einer Person verhindert die gesamte Gruppenbuchung. Direkt aufeinanderfolgende Schichten sind möglich.
+4. Tippe auf einen Namen für das Profil oder die persönliche Auswertung. Nach dem Ausstempeln kannst du eine Person archivieren. Ihre Zeiten bleiben im Kalender und in Berichten. Im Archiv kannst du sie reaktivieren oder nach Texteingabe samt Schichten, Korrekturen und Lohnhistorie löschen.
+
+### Teamkalender und Berichte
+
+Der Kalender zeigt bis zu drei Farbpunkte und die Anzahl weiterer Personen. Tippe auf den Monat zur Datumsauswahl oder auf **Heute**. Die Balken des gewählten Tages verwenden dieselbe Zeitachse. Die Rahmen der Mitarbeiterkarten und der einzelnen Schichten in Kalender und Auswertung übernehmen die Profilfarbe. Tippe auf eine abgeschlossene Schicht, um sie zu bearbeiten. Für Beginn, Ende und einzelne Pausen kannst du Datum und Uhrzeit getrennt wählen.
+
+**Schicht löschen** zeigt vor dem Löschen den Namen und Zeitraum der gespeicherten Schicht. Erst nach Bestätigung entfernt die App diese Schicht samt Pausen und Änderungshistorie. Bei einer Gruppenbuchung bleiben die Schichten der anderen Personen erhalten. Laufende Schichten musst du zuerst stoppen. Bei bestehenden Schichten zeigt **Änderungen** die früheren Fassungen.
+
+In der **Auswertung** wählst du eine Person oder das gesamte Team und Tag, Woche, Monat, Jahr oder einen freien Zeitraum. Nur abgeschlossene Schichten zählen zum Bericht. Eine Nachtschicht gehört vollständig zum Starttag. Beginn und Ende werden mit ihrem jeweiligen UTC-Abstand gespeichert. Die Dauer ergibt sich aus der tatsächlich verstrichenen Zeit. Bei einer manuellen Eingabe gilt die Gerätezeitzone.
+
+- **Schichten und Lohn** enthält Einzelzeiten, Schichtarten, Pausen, Rundung, Überstunden, Notizen und Verdienst.
+- **Nur Zeiten** lässt Lohn und Verdienst aus. Prüfe auch die Notizen vor der Weitergabe.
+- **Lohnübersicht** fasst jede Person einzeln zusammen. Die Summen bleiben nach Währung und Brutto, Netto oder ohne Angabe getrennt. Es erfolgt keine Steuerberechnung.
+
+Der Betrieb gibt die Startwerte für neue Profile vor. Für Nachträge zählt der zum Schichtbeginn gültige Lohn. Ein leerer Betrag beim Nachtrag behält die individuellen Sätze. Ein eingetragener Betrag überschreibt sie für diese Buchung in derselben Währung. Fehlende Löhne sind gesondert ausgewiesen. Änderungen an Lohn, Währung oder Rundung verändern gespeicherte und laufende Schichten nicht. Erst werden unbezahlte Pausen abgezogen, dann wird pro Schicht gerundet. Überstunden sind in der Arbeitszeit enthalten.
+
+[Beispiel für einen Teambericht mit zwei Währungen öffnen](screenshots/teambericht.pdf)
+
+### Lokale Sicherung und Zugriff
+
+Aktiviere auf Wunsch im Betriebsprofil die Gerätesperre. Die Freigabe erfolgt mit der Systemauthentifizierung des Geräts. Die Datenbank selbst ist eine lokale SQLite-Datei. Der Sperrbildschirm zeigt im Teammodus nur Anzahlen und die Dauer seit dem frühesten noch laufenden Start. Das ist keine Summe der Arbeitszeiten. Beim Wechsel in den Privatmodus erscheint wieder die private Anzeige.
+
+Unter **Einstellungen → Verschlüsselte Teamsicherung** speicherst du eine passwortgeschützte Datei mit dem Betrieb, Personen, Lohnhistorie, Schichten, Pausen und Korrekturen. Gib ein Passwort mit mindestens vier Zeichen zweimal identisch ein. Über das Augensymbol kannst du jedes Feld einzeln ein- und ausblenden. Für Mitarbeiterdaten empfiehlt sich ein langes, einzigartiges Passwort. Wähle im Systemdialog einen lokalen Speicherort. Verwahre das Passwort getrennt. Es gibt keine Passwortwiederherstellung. **Teamsicherung laden** erscheint nur bei einem Betrieb ohne Mitarbeiter und übernimmt die gesicherte Betriebskonfiguration. Die lokale Sperreinstellung bleibt erhalten. Die Sicherung enthält keine privaten Schichten. Externe Dateien bleiben beim Löschen in der App erhalten.
+
+Informiere Beschäftigte vor der Erfassung über die Verarbeitung ihrer Daten. Prüfe Rechtsgrundlage, Zugriffsrechte, Aufbewahrung und Löschung für deinen Betrieb. Die Berechnung dient der Kontrolle und ersetzt keine Lohnabrechnung.
 
 ## Stempeln und Schichten bearbeiten
 
@@ -128,9 +169,11 @@ Bei unterschiedlichen Stundensätzen in derselben Währung wird jede Schicht ein
 
 **Ein Update behält die vorhandenen Einträge.** Der Widerruf der Einwilligung entfernt ebenfalls keine Schichten.
 
+Im Unternehmermodus entfernt **Teamdaten löschen** nur den Betrieb samt Team und laufenden Teamzeiten. Im Privatmodus kannst du bei vorhandenem Betrieb auch nur die Privatdaten samt Einwilligung zurücksetzen.
+
 Unter **Einstellungen → Alle Daten löschen** erscheint eine Warnung. Gib je nach App-Sprache exakt `LÖSCHEN`, `DELETE` oder `ELIMINA` ein und bestätige mit der Löschtaste. Bis dahin kannst du abbrechen.
 
-Das Löschen entfernt alle Schichten einschließlich einer laufenden Schicht, Notizen, Unternehmen, Stundensätze, Profil, Einstellungen und Einwilligungen aus der lokalen Datenbank. Die Einrichtung beginnt von vorn. Bereits außerhalb der App gespeicherte oder geteilte PDFs bleiben erhalten. Exportiere benötigte Berichte vor dem Löschen.
+Das vollständige Löschen entfernt beide Bereiche und alle Schichten einschließlich einer laufenden Schicht, Notizen, Unternehmen, Stundensätze, Profil, Einstellungen und Einwilligungen aus der lokalen Datenbank. Die Einrichtung beginnt von vorn. Bereits außerhalb der App gespeicherte oder geteilte PDFs bleiben erhalten. Exportiere benötigte Berichte vor dem Löschen.
 
 ## Datenschutz
 
@@ -153,8 +196,10 @@ Die optionale Spracherkennung verwendet den Systemdienst von Android oder iOS. J
 
 - `lib/core` und `lib/l10n` sind **reines Dart** (keine Flutter-Imports) → schnell und isoliert testbar.
 - Die UI liest über Provider. Die Datenbank setzt beim Löschen alle Tabellen in einer gemeinsamen Transaktion zurück.
-- Alle sichtbaren Texte stehen ausschließlich in `lib/l10n` (`AppStrings` mit `StringsDe`/`StringsEn`/`StringsIt`).
-  Fehlt ein Text in einer Sprache, **kompiliert die App nicht**.
+- Die Texte verwenden `AppStrings` und die Erweiterung `TeamStrings` mit drei erforderlichen Sprachvarianten.
+- Drift-Schema 5 ergänzt sechs Teamtabellen. Ein offenes Ende kennzeichnet laufende Schichten und Pausen. Partielle eindeutige Indizes verhindern parallele Starts derselben Person und parallele Pausen derselben Schicht.
+- `TeamStore` bündelt lokale Transaktionen. Riverpod trennt die Navigation und Datenströme beider Bereiche. Eine gemeinsame Uhr aktualisiert die Live-Anzeige ohne sekündliche Schreibzugriffe.
+- `local_auth` verwendet die Gerätesperre. Die manuelle Teamsicherung nutzt `file_picker` und `pointycastle` (scrypt und AES-GCM).
 - Die App summiert Geldbeträge in der kleinsten Einheit der jeweiligen Währung.
 
 ```mermaid
@@ -174,6 +219,7 @@ lib/
 ├── main.dart · app.dart · app_theme.dart
 ├── core/            # reines Dart: Modelle, Rundung, Verdienst, Voice-Parser, Kalender, Report
 ├── l10n/            # AppStrings + StringsDe + StringsEn + StringsIt (inkl. Rechtstexte & Tour)
+├── features/team/   # Team, Schichtformulare, Kalender, Berichte und Sicherung
 ├── data/            # Drift-Datenbank (Tabellen, Mapping)
 ├── state/           # Provider + Controller/Actions
 └── features/        # consent · shell · punch · shifts · calendar · analytics · voice · settings · legal · tour
@@ -206,6 +252,7 @@ flutter test integration_test -d <device-id>   # Plattformtest auf Android-Emula
 | Datei | Prüft |
 | --- | --- |
 | `test/core/time_calculator_test.dart` | Rundung, Verdienst, Zeitraum-Filter, Nachtschicht |
+| `test/core/team_test.dart` und `test/widget/team_flow_test.dart` | Migration, gleichzeitige Timer, Pausen, Korrekturen, Löhne, PDF, Sicherung und Moduswechsel |
 | `test/core/company_test.dart` und `test/widget/company_filter_test.dart` | Unternehmensfilter, Spracheingabe und getrennte Berichte |
 | `test/core/voice_parser_test.dart` | Sprachbefehle DE/EN/IT, Datum, Zeiten, Fehlerfälle |
 | `test/core/calendar_and_formatters_test.dart` | Monatsraster, Währung/Stunden DE/EN, Eingabe-Parsing |

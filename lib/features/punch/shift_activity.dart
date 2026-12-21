@@ -1,3 +1,5 @@
+import '../team/team_state.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,7 +20,23 @@ final shiftActivityProvider = Provider.autoDispose<void>((ref) {
     if (!active.hasValue || !settings.hasValue) return;
     final punch = active.requireValue;
     final strings = ref.read(stringsProvider);
-    final data = punch == null
+    final business = ref.read(businessProvider);
+    if (!business.hasValue) return;
+    final team = ref.read(displayedTeamProvider);
+    final showTeam = business.valueOrNull?.enabled == true;
+    if (showTeam && team == null) return;
+    // Nur anonyme Anzahlen und die Dauer seit dem frühesten Start
+    // verlassen die App. Pausen und Löhne bleiben personenbezogen intern.
+    final activeTeam = team?.active.values;
+    final count = activeTeam?.length ?? 0;
+    final breaks = activeTeam?.where((w) => w.paused).length ?? 0;
+    final data = showTeam && count > 0
+        ? {
+            'start': activeTeam!.map((w) => w.row.start).reduce((a, b) => a < b ? a : b),
+            'category': 'Team · ${count - breaks} ${strings.active}',
+            'since': '${strings.pause} · $breaks',
+          }
+        : showTeam || punch == null
         ? null
         : {
             'start': punch.startedAt.millisecondsSinceEpoch,
@@ -39,6 +57,8 @@ final shiftActivityProvider = Provider.autoDispose<void>((ref) {
     });
   }
 
+  ref.listen(businessProvider, (_, __) => sync());
+  ref.listen(displayedTeamProvider, (_, __) => sync());
   ref.listen(activePunchProvider, (_, __) => sync());
   ref.listen(settingsProvider, (_, __) => sync());
   final lifecycle = AppLifecycleListener(onResume: sync);

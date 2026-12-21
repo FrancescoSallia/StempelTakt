@@ -1,3 +1,7 @@
+import 'features/team/team_shell.dart';
+import 'features/team/team_state.dart';
+import 'data/team_store.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,11 +27,13 @@ class StempelTaktApp extends ConsumerWidget {
             defaultTargetPlatform == TargetPlatform.android)) {
       ref.watch(shiftActivityProvider);
     }
+    final business = ref.watch(businessProvider);
     final settings = ref.watch(settingsProvider);
     final language = ref.watch(currentSettingsProvider).language;
 
     return MaterialApp(
       title: 'StempelTakt',
+      builder: (_, child) => TeamGuard(child!),
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
       locale: Locale(language.code),
@@ -43,6 +49,10 @@ class StempelTaktApp extends ConsumerWidget {
         // Pflicht-Zustimmung: ohne alle Häkchen gelangt niemand in die App.
         data: (s) {
           if (!s.consent.isComplete) return const ConsentScreen();
+          if (business.hasError) return ErrorView(error: business.error!);
+          if (!business.hasValue) return const SplashView();
+          final row = business.valueOrNull;
+          if (row != null && row.enabled) return TeamShell(decodeFields(row.config));
           if (s.profile.setupPending) return const ProfileScreen(setup: true);
           return const HomeShell();
         },

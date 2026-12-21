@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stempeltakt/core/models.dart';
@@ -37,10 +38,11 @@ void main() {
     expect(await db.watchActivePunch().first, isNull);
     await actions.updateShift(entry.copyWith(note: 'Ruhetag', overtimeMinutes: 120));
     await actions.addShift(
-        start: start.add(const Duration(days: 1)),
-        end: DateTime(2026, 12, 15, 12),
-        category: ShiftCategory.overtime,
-        source: ShiftSource.voice);
+      start: start.add(const Duration(days: 1)),
+      end: DateTime(2026, 12, 15, 12),
+      category: ShiftCategory.overtime,
+      source: ShiftSource.voice,
+    );
     final shifts = await db.watchShifts().first;
     final settings = await db.loadSettings();
     final summary = summarizeShifts(shifts, settings.rounding);
@@ -49,12 +51,13 @@ void main() {
     expect(summary.earningsByGroup[(currency: AppCurrency.chf, type: RateType.gross)], 250);
     expect(summary.earningsByGroup[(currency: AppCurrency.usd, type: RateType.neutral)], 48);
     final report = buildReport(
-        s: AppStrings.of(AppLanguage.de),
-        lang: AppLanguage.de,
-        periodLabel: '14.12.2026 - 20.12.2026',
-        shifts: shifts,
-        settings: settings,
-        generatedAt: start);
+      s: AppStrings.of(AppLanguage.de),
+      lang: AppLanguage.de,
+      periodLabel: '14.12.2026 - 20.12.2026',
+      shifts: shifts,
+      settings: settings,
+      generatedAt: start,
+    );
     expect(report.rows.first, contains('25,00 CHF (Brutto)'));
     expect(report.rows.first, contains('2:00 h'));
     expect(report.rows.first.last, 'Ruhetag');
@@ -64,37 +67,51 @@ void main() {
     expect((await PdfReportService().build(report)).length, greaterThan(1000));
   });
 
-  test('Version 2 übernimmt das bisherige Profil einmal für abgeschlossene und laufende Schichten',
-      () async {
-    final dir = await Directory.systemTemp.createTemp('stempeltakt_v2');
-    addTearDown(() => dir.delete(recursive: true));
-    final file = File('${dir.path}/migration.sqlite');
-    final old = AppDatabase(NativeDatabase(file));
-    await DriftSettingsActions(old).saveProfile(chf, 27.50);
-    final actions = ShiftActions(old, clock: () => start);
-    await actions.startPunch(ShiftCategory.regular);
-    await actions.addShift(
+  test(
+    'Version 2 übernimmt das bisherige Profil einmal für abgeschlossene und laufende Schichten',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('stempeltakt_v2');
+      addTearDown(() => dir.delete(recursive: true));
+      final file = File('${dir.path}/migration.sqlite');
+      final old = AppDatabase(NativeDatabase(file));
+      await DriftSettingsActions(old).saveProfile(chf, 27.50);
+      final actions = ShiftActions(old, clock: () => start);
+      await actions.startPunch(ShiftCategory.regular);
+      await actions.addShift(
         start: start,
         end: start.add(const Duration(hours: 2)),
         category: ShiftCategory.overtime,
-        source: ShiftSource.manual);
-    // Vor Version 3 fehlten beide Konditionen und der Überstundenanteil.
-    await old.customStatement('ALTER TABLE shift_rows DROP COLUMN company');
-    await old.customStatement('ALTER TABLE active_punch_rows DROP COLUMN company');
-    await old.customStatement('ALTER TABLE active_punch_rows DROP COLUMN pay_json');
-    await old.customStatement('ALTER TABLE shift_rows DROP COLUMN pay_json');
-    await old.customStatement('ALTER TABLE shift_rows DROP COLUMN overtime_minutes');
-    await old.customStatement('PRAGMA user_version = 2');
-    await old.close();
+        source: ShiftSource.manual,
+      );
+      // Vor Version 3 fehlten beide Konditionen und der Überstundenanteil.
+      await old.customStatement('ALTER TABLE shift_rows DROP COLUMN company');
+      await old.customStatement('ALTER TABLE active_punch_rows DROP COLUMN company');
+      await old.customStatement('ALTER TABLE active_punch_rows DROP COLUMN pay_json');
+      await old.customStatement('ALTER TABLE shift_rows DROP COLUMN pay_json');
+      await old.customStatement('ALTER TABLE shift_rows DROP COLUMN overtime_minutes');
+      // Die simulierte Altversion besaß noch keine Teamtabellen.
+      for (final table in [
+        'shift_change_rows',
+        'team_break_rows',
+        'team_shift_rows',
+        'employee_rate_rows',
+        'employee_rows',
+        'business_rows',
+      ]) {
+        await old.customStatement('DROP TABLE $table');
+      }
+      await old.customStatement('PRAGMA user_version = 2');
+      await old.close();
 
-    final db = AppDatabase(NativeDatabase(file));
-    addTearDown(db.close);
-    await DriftSettingsActions(db).saveProfile(usd, 12);
-    final previous = (await db.watchShifts().first).single;
-    expect(previous.pay, (rate: 27.5, currency: AppCurrency.chf, type: RateType.gross));
-    expect(previous.recordedOvertime, 120);
-    expect((await db.watchActivePunch().first)!.pay, previous.pay);
-  });
+      final db = AppDatabase(NativeDatabase(file));
+      addTearDown(db.close);
+      await DriftSettingsActions(db).saveProfile(usd, 12);
+      final previous = (await db.watchShifts().first).single;
+      expect(previous.pay, (rate: 27.5, currency: AppCurrency.chf, type: RateType.gross));
+      expect(previous.recordedOvertime, 120);
+      expect((await db.watchActivePunch().first)!.pay, previous.pay);
+    },
+  );
 
   test('Zwei Stundensätze in einer Währung, separate Summen für Brutto und Netto', () async {
     final db = AppDatabase.inMemory();
@@ -103,10 +120,11 @@ void main() {
     for (final i in [0, 1, 2]) {
       await settings.saveProfile(i == 2 ? chf.copyWith(rateType: RateType.net) : chf, 15.0 + i);
       await ShiftActions(db, clock: () => start.add(Duration(days: i))).addShift(
-          start: start,
-          end: start.add(const Duration(hours: 2)),
-          category: ShiftCategory.regular,
-          source: ShiftSource.manual);
+        start: start,
+        end: start.add(const Duration(hours: 2)),
+        category: ShiftCategory.regular,
+        source: ShiftSource.manual,
+      );
     }
     final summary = summarizeShifts(await db.watchShifts().first, const RoundingSettings());
     expect(summary.earningsByGroup.values, unorderedEquals([62, 34]));
@@ -119,8 +137,9 @@ void main() {
       expect(result.category, ShiftCategory.regular);
     }
     final spoken = parseVoiceCommand(
-        'Nachtschicht von 22 bis 6 Uhr, 2 Std. von denen sind Überstd.',
-        now: start);
+      'Nachtschicht von 22 bis 6 Uhr, 2 Std. von denen sind Überstd.',
+      now: start,
+    );
     expect(spoken.category, ShiftCategory.night);
     expect(spoken.overtimeMinutes, 120);
     expect(parseVoiceCommand('8 bis 16 davon 90 Minuten Überstunden').overtimeMinutes, 90);

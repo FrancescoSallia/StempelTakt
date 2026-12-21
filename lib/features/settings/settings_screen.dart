@@ -1,3 +1,6 @@
+import '../team/team_state.dart';
+import '../team/team_forms.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -26,11 +29,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   @override
   void initState() {
     super.initState();
-    PackageInfo.fromPlatform().then((info) {
-      if (mounted) {
-        setState(() => _version = '${info.version} (${info.buildNumber})');
-      }
-    }).catchError((_) {});
+    PackageInfo.fromPlatform()
+        .then((info) {
+          if (mounted) {
+            setState(() => _version = '${info.version} (${info.buildNumber})');
+          }
+        })
+        .catchError((_) {});
   }
 
   /// Setzt nach Bestätigung die Zustimmung zurück. Die App zeigt daraufhin
@@ -43,14 +48,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         title: Text(s.revokeTitle),
         content: Text(s.revokeBody),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(s.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(s.revokeConsent),
-          ),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(s.cancel)),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(s.revokeConsent)),
         ],
       ),
     );
@@ -71,26 +70,27 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     String preview(int minutes) {
       final r = roundWorkedMinutes(minutes, rounding);
       final hours = r.minutes / 60;
-      final pay = earningsInMinorUnits(r.minutes, settings.hourlyRate, settings.profile.currency) /
+      final pay =
+          earningsInMinorUnits(r.minutes, settings.hourlyRate, settings.profile.currency) /
           settings.profile.currency.scale;
       return '${s.previewMinutes(minutes)} → ${formatHoursDecimal(hours, lang)} × '
           '${formatCurrency(settings.hourlyRate, lang, settings.profile.currency)} = ${formatCurrency(pay, lang, settings.profile.currency)}';
     }
 
     Widget consentRow(bool ok, String label) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 3),
-          child: Row(
-            children: [
-              Icon(
-                ok ? Icons.check_circle : Icons.cancel_outlined,
-                size: 20,
-                color: ok ? AppColors.navy : AppColors.muted,
-              ),
-              const SizedBox(width: 8),
-              Expanded(child: Text(label, style: const TextStyle(fontSize: 14))),
-            ],
+      padding: const EdgeInsets.symmetric(vertical: 3),
+      child: Row(
+        children: [
+          Icon(
+            ok ? Icons.check_circle : Icons.cancel_outlined,
+            size: 20,
+            color: ok ? AppColors.navy : AppColors.muted,
           ),
-        );
+          const SizedBox(width: 8),
+          Expanded(child: Text(label, style: const TextStyle(fontSize: 14))),
+        ],
+      ),
+    );
 
     final consent = settings.consent;
 
@@ -99,6 +99,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const ModeSwitch(),
           // ── Sprache & Hilfe (Ziel der Tour: „Sprache, Rechtliches & Hilfe“) ──
           Container(
             key: keys.legalHelp,
@@ -108,22 +109,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(
-                    width: double.infinity,
-                    child: LanguageSelector(),
-                  ),
+                  const SizedBox(width: double.infinity, child: LanguageSelector()),
                   const Divider(height: 28),
-                  Text(
-                    s.helpSection,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
+                  Text(s.helpSection, style: const TextStyle(fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
                   Text(
                     s.replayTourHelp,
-                    style: const TextStyle(
-                      color: AppColors.muted,
-                      fontSize: 13,
-                    ),
+                    style: const TextStyle(color: AppColors.muted, fontSize: 13),
                   ),
                   const SizedBox(height: 10),
                   OutlinedButton.icon(
@@ -147,13 +139,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                      [
-                        if (settings.profile.name.isNotEmpty) settings.profile.name,
-                        formatCurrency(settings.hourlyRate, lang, settings.profile.currency),
-                        if (settings.profile.rateType != RateType.neutral)
-                          s.rateTypeLabel(settings.profile.rateType),
-                      ].join(' · '),
-                      style: Theme.of(context).textTheme.titleMedium),
+                    [
+                      if (settings.profile.name.isNotEmpty) settings.profile.name,
+                      formatCurrency(settings.hourlyRate, lang, settings.profile.currency),
+                      if (settings.profile.rateType != RateType.neutral)
+                        s.rateTypeLabel(settings.profile.rateType),
+                    ].join(' · '),
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 8),
                   if (settings.profile.companies.isNotEmpty)
                     Text(settings.profile.companies.join(' · ')),
@@ -162,15 +155,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   OutlinedButton.icon(
                     key: const Key('edit-profile'),
                     onPressed: () => Navigator.push(
-                        context, MaterialPageRoute<void>(builder: (_) => const ProfileScreen())),
+                      context,
+                      MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
+                    ),
                     icon: const Icon(Icons.edit_outlined),
                     label: Text(s.profileEdit),
                   ),
                   const Divider(height: 28),
-                  Text(
-                    s.roundingSection,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
+                  Text(s.roundingSection, style: const TextStyle(fontWeight: FontWeight.w700)),
                   const SizedBox(height: 8),
                   for (final mode in RoundingMode.values)
                     ListTile(
@@ -183,24 +175,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       ),
                       subtitle: Text(s.roundingModeDescription(mode)),
                       trailing: rounding.mode == mode
-                          ? const Icon(
-                              Icons.radio_button_checked,
-                              color: AppColors.navy,
-                            )
-                          : const Icon(
-                              Icons.radio_button_unchecked,
-                              color: AppColors.muted,
-                            ),
+                          ? const Icon(Icons.radio_button_checked, color: AppColors.navy)
+                          : const Icon(Icons.radio_button_unchecked, color: AppColors.muted),
                       onTap: () => actions.setRounding(rounding.copyWith(mode: mode)),
                     ),
                   if (rounding.mode != RoundingMode.none) ...[
                     const SizedBox(height: 12),
                     Text(
                       s.roundingIntervalTitle,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        color: AppColors.muted,
-                      ),
+                      style: const TextStyle(fontSize: 13, color: AppColors.muted),
                     ),
                     const SizedBox(height: 6),
                     SizedBox(
@@ -209,10 +192,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         showSelectedIcon: false,
                         segments: [
                           for (final i in RoundingSettings.allowedIntervals)
-                            ButtonSegment(
-                              value: i,
-                              label: Text(s.intervalOption(i)),
-                            ),
+                            ButtonSegment(value: i, label: Text(s.intervalOption(i))),
                         ],
                         selected: {rounding.intervalMinutes},
                         // Bei Intervallwechsel Schwelle auf die Hälfte setzen (z. B. 30 → 15).
@@ -234,10 +214,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         Expanded(
                           child: Text(
                             s.thresholdTitle,
-                            style: const TextStyle(
-                              fontSize: 13,
-                              color: AppColors.muted,
-                            ),
+                            style: const TextStyle(fontSize: 13, color: AppColors.muted),
                           ),
                         ),
                         Text(
@@ -254,21 +231,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       min: 1,
                       max: rounding.intervalMinutes.toDouble(),
                       divisions: rounding.intervalMinutes > 1 ? rounding.intervalMinutes - 1 : null,
-                      value:
-                          rounding.thresholdMinutes.clamp(1, rounding.intervalMinutes).toDouble(),
-                      onChanged: (v) => actions.setRounding(
-                        rounding.copyWith(thresholdMinutes: v.round()),
-                      ),
+                      value: rounding.thresholdMinutes
+                          .clamp(1, rounding.intervalMinutes)
+                          .toDouble(),
+                      onChanged: (v) =>
+                          actions.setRounding(rounding.copyWith(thresholdMinutes: v.round())),
                     ),
                     Text(
-                      s.thresholdHelp(
-                        rounding.intervalMinutes,
-                        rounding.thresholdMinutes,
-                      ),
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.muted,
-                      ),
+                      s.thresholdHelp(rounding.intervalMinutes, rounding.thresholdMinutes),
+                      style: const TextStyle(fontSize: 12, color: AppColors.muted),
                     ),
                   ],
                   const SizedBox(height: 14),
@@ -285,21 +256,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       children: [
                         Text(
                           s.previewTitle,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: AppColors.muted,
-                          ),
+                          style: const TextStyle(fontSize: 12, color: AppColors.muted),
                         ),
                         const SizedBox(height: 6),
-                        Text(
-                          preview(30),
-                          style: const TextStyle(fontWeight: FontWeight.w700),
-                        ),
+                        Text(preview(30), style: const TextStyle(fontWeight: FontWeight.w700)),
                         const SizedBox(height: 4),
-                        Text(
-                          preview(77),
-                          style: const TextStyle(fontWeight: FontWeight.w700),
-                        ),
+                        Text(preview(77), style: const TextStyle(fontWeight: FontWeight.w700)),
                       ],
                     ),
                   ),
@@ -317,21 +279,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               children: [
                 consentRow(consent.agbAccepted, s.consentAgbItem),
                 consentRow(consent.privacyAccepted, s.consentPrivacyItem),
-                consentRow(
-                  consent.permissionsAccepted,
-                  s.consentPermissionsItem,
-                ),
+                consentRow(consent.permissionsAccepted, s.consentPermissionsItem),
                 if (consent.acceptedAt != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 6),
                     child: Text(
-                      s.consentAcceptedOn(
-                        s.formatDateTime(consent.acceptedAt!),
-                      ),
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.muted,
-                      ),
+                      s.consentAcceptedOn(s.formatDateTime(consent.acceptedAt!)),
+                      style: const TextStyle(fontSize: 12, color: AppColors.muted),
                     ),
                   ),
                 const Divider(height: 24),
@@ -339,10 +293,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   key: const Key('mic-switch'),
                   contentPadding: EdgeInsets.zero,
                   activeThumbColor: AppColors.navy,
-                  title: Text(
-                    s.microphoneToggle,
-                    style: const TextStyle(fontSize: 14),
-                  ),
+                  title: Text(s.microphoneToggle, style: const TextStyle(fontSize: 14)),
                   subtitle: Text(s.microphoneToggleHelp),
                   value: consent.microphoneEnabled,
                   onChanged: actions.setMicrophoneEnabled,
@@ -360,15 +311,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   onPressed: _revoke,
                   child: Text(
                     s.revokeConsent,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
+                    style: TextStyle(color: Theme.of(context).colorScheme.error),
                   ),
                 ),
               ],
             ),
           ),
           const SizedBox(height: 12),
+          if (ref.watch(businessProvider).valueOrNull != null)
+            TextButton(
+              onPressed: () => confirmEraseData(context, ref, privateOnly: true),
+              child: Text(
+                s.tr(
+                  'Nur Privatdaten löschen',
+                  'Erase personal data only',
+                  'Elimina solo dati privati',
+                ),
+              ),
+            ),
           SectionCard(
             title: s.eraseAll,
             child: OutlinedButton.icon(
@@ -392,25 +352,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     children: [
                       const Text(
                         'StempelTakt',
-                        style: TextStyle(
-                          fontWeight: FontWeight.w800,
-                          fontSize: 16,
-                        ),
+                        style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
                       ),
                       Text(
                         s.appTagline,
-                        style: const TextStyle(
-                          color: AppColors.muted,
-                          fontSize: 13,
-                        ),
+                        style: const TextStyle(color: AppColors.muted, fontSize: 13),
                       ),
                       if (_version.isNotEmpty)
                         Text(
                           '${s.versionLabel} $_version',
-                          style: const TextStyle(
-                            color: AppColors.muted,
-                            fontSize: 12,
-                          ),
+                          style: const TextStyle(color: AppColors.muted, fontSize: 12),
                         ),
                     ],
                   ),

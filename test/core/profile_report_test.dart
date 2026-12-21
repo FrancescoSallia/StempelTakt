@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stempeltakt/core/models.dart';
@@ -16,42 +17,53 @@ void main() {
   final s = AppStrings.of(AppLanguage.de);
   final event = ShiftCategory.custom('Veranstaltung');
   final profile = WorkProfile(
-      name: 'Anna Müller',
-      currency: AppCurrency.chf,
-      categories: [event],
-      rateType: RateType.gross);
+    name: 'Anna Müller',
+    currency: AppCurrency.chf,
+    categories: [event],
+    rateType: RateType.gross,
+  );
   const note = 'Wegen Veranstaltung am Ruhetag geöffnet.';
   ShiftEntry shift(int d) => ShiftEntry(
-      pay: AppSettings(profile: profile).pay,
-      id: '$d',
-      start: DateTime(2026, 12, d, 18),
-      end: DateTime(2026, 12, d, 22),
-      category: event,
-      source: ShiftSource.manual,
-      createdAt: day,
-      note: note);
+    pay: AppSettings(profile: profile).pay,
+    id: '$d',
+    start: DateTime(2026, 12, d, 18),
+    end: DateTime(2026, 12, d, 22),
+    category: event,
+    source: ShiftSource.manual,
+    createdAt: day,
+    note: note,
+  );
 
   test('Montag bis Sonntag einschließlich Wochen- und Jahresgrenzen', () {
-    final entries = filterShiftsByPeriod([
-      for (final d in [13, 14, 20, 21]) shift(d)
-    ], kind: PeriodKind.week, anchor: day);
+    final entries = filterShiftsByPeriod(
+      [
+        for (final d in [13, 14, 20, 21]) shift(d),
+      ],
+      kind: PeriodKind.week,
+      anchor: day,
+    );
     expect(entries.map((x) => x.id), ['20', '14']);
     expect(s.reportPeriod(PeriodKind.week, day, day, day), '14.12.2026 - 20.12.2026');
     expect(
-        s.reportPeriod(PeriodKind.week, DateTime(2027, 1, 1), day, day), '28.12.2026 - 03.01.2027');
+      s.reportPeriod(PeriodKind.week, DateTime(2027, 1, 1), day, day),
+      '28.12.2026 - 03.01.2027',
+    );
     expect(
-        s.reportPeriod(PeriodKind.month, DateTime(2024, 2), day, day), '01.02.2024 - 29.02.2024');
+      s.reportPeriod(PeriodKind.month, DateTime(2024, 2), day, day),
+      '01.02.2024 - 29.02.2024',
+    );
     expect(s.reportPeriod(PeriodKind.year, day, day, day), '01.01.2026 - 31.12.2026');
   });
 
   test('Wochenbericht enthält Name, Kennzeichnung und Notiz an der Schicht', () async {
     final report = buildReport(
-        s: s,
-        lang: AppLanguage.de,
-        periodLabel: s.reportPeriod(PeriodKind.week, day, day, day),
-        shifts: [shift(16)],
-        settings: AppSettings(profile: profile),
-        generatedAt: day);
+      s: s,
+      lang: AppLanguage.de,
+      periodLabel: s.reportPeriod(PeriodKind.week, day, day, day),
+      shifts: [shift(16)],
+      settings: AppSettings(profile: profile),
+      generatedAt: day,
+    );
     expect(report.metaLines.join(' '), contains('Anna Müller'));
     expect(report.metaLines.join(' '), contains('Brutto'));
     expect(report.metaLines.join(' '), contains('14.12.2026 - 20.12.2026'));
@@ -99,6 +111,17 @@ void main() {
     await original.customStatement('ALTER TABLE shift_rows DROP COLUMN pay_json');
     await original.customStatement('ALTER TABLE shift_rows DROP COLUMN overtime_minutes');
     await original.customStatement('ALTER TABLE settings_rows DROP COLUMN profile_json');
+    // Die simulierte Altversion besaß noch keine Teamtabellen.
+    for (final table in [
+      'shift_change_rows',
+      'team_break_rows',
+      'team_shift_rows',
+      'employee_rate_rows',
+      'employee_rows',
+      'business_rows',
+    ]) {
+      await original.customStatement('DROP TABLE $table');
+    }
     await original.customStatement('PRAGMA user_version = 1');
     await original.close();
     final migrated = AppDatabase(NativeDatabase(file));

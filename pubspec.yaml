@@ -19,6 +19,9 @@ dependencies:
   # Lokale Offline-Datenbank (SQLite)
   drift: ^2.20.3
   drift_flutter: ^0.2.0
+  local_auth: ^2.3.0
+  file_picker: ^13.6.1
+  pointycastle: ^4.0.0
 
   # PDF-Export (lokal) & Teilen-Dialog
   pdf: ^3.11.1

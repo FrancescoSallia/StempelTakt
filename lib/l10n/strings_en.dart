@@ -11,7 +11,7 @@ class StringsEn extends AppStrings {
   String get eraseWord => 'DELETE';
   @override
   String get eraseWarning =>
-      'This permanently deletes all shifts including any active shift, your profile, settings and consent. Setup restarts. Exported PDFs are kept.';
+      'This also erases team data and running team timers. This permanently deletes all shifts including any active shift, your profile, settings and consent. Setup restarts. Exported PDFs are kept.';
   @override
   String get erasePrompt => 'Type DELETE to confirm';
   @override
@@ -564,6 +564,7 @@ class StringsEn extends AppStrings {
   String get privacyHeading => 'Privacy Policy';
   @override
   List<String> get privacyParagraphs => const [
+        'Business mode stores employee profiles, wages, shifts, breaks, notes and corrections locally. Inform staff and restrict access and retention. Optional device authentication uses the operating system. The team lock screen shows counts and elapsed time since the earliest active start.',
         'Controller: [name / company, address, e-mail – please fill in before publishing].',
         'StempelTakt is offline-first. All working times, punch events, hourly rates, rounding and language settings are stored exclusively on your device in a local SQLite database (Drift).',
         'StempelTakt does not sync shifts to a server. The app contains no ads, trackers or analytics.',
@@ -575,17 +576,17 @@ class StringsEn extends AppStrings {
   String get agbHeading => 'Terms of Use';
   @override
   List<String> get agbParagraphs => const [
-        'StempelTakt is a personal tool for documenting working hours and for a non-binding preliminary calculation of pay based on rounding rules you choose yourself.',
+        'StempelTakt is a tool for individuals and businesses for documenting working hours and for a non-binding preliminary calculation of pay based on rounding rules you choose yourself.',
         'Calculations are indicative values. Your employment contract, applicable laws and collective agreements, and your employer\'s payroll are authoritative.',
         'Liability notice: the app does not replace tax, employment-law or payroll advice. Users are responsible for checking recorded times and exports for completeness and accuracy before passing them on.',
-        'Backups: because all data is stored locally only, you are responsible for your own backups (e.g. by exporting PDFs regularly). If the device is lost or damaged, or the app is uninstalled, data cannot be restored.',
+        'You can save an encrypted team backup locally. Restoring requires the password and an empty business. Personal data from private mode and external PDFs are excluded.',
         'Provider details and limitations of liability: [please have these reviewed by a lawyer and complete them before publishing].',
       ];
   @override
   String get storeHeading => 'App Store & Google Play notices';
   @override
   List<String> get storeParagraphs => const [
-        'Permissions are explained for a specific purpose: microphone (and speech recognition on iOS) only for optional voice control; file sharing only for PDF export when you ask for it.',
+        'Permissions are explained for a specific purpose: microphone (and speech recognition on iOS) only for optional voice control; file access for PDFs and encrypted team backups on request.',
         'If a permission is denied, the core function of manual punching and time tracking remains fully usable.',
         'You keep full control of your data at all times: entries can be edited or deleted individually, or saved locally as a PDF.',
         'Store privacy declarations: no data is transmitted to the provider and no data is shared with third parties.',
@@ -620,7 +621,7 @@ class StringsEn extends AppStrings {
         TourStep.rounding =>
           'Set your hourly rate and how time is rounded, e.g. to half or full hours from a threshold. The preview shows the result instantly.',
         TourStep.legalHelp =>
-          'Change languages, read the terms or replay the tour. To delete all data you must type DELETE.',
+          'Switch to business mode at the top to manage employees, times and reports. Change languages, read the terms or replay the tour. To delete all data you must type DELETE.',
       };
   @override
   String get tourNext => 'Next';

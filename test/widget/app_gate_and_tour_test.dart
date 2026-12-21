@@ -1,3 +1,4 @@
+import 'package:stempeltakt/features/team/team_state.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,6 +13,7 @@ import '../helpers/fake_settings.dart';
 /// Tabs.
 Widget _app(FakeSettingsActions fake) => ProviderScope(
   overrides: [
+    businessProvider.overrideWith((_)=>Stream.value(null)),
     settingsProvider.overrideWith((ref) => fake.stream()),
     settingsActionsProvider.overrideWithValue(fake),
     shiftsProvider.overrideWith((ref) => Stream.value(const <ShiftEntry>[])),

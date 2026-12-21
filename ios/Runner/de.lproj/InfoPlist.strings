@@ -1,2 +1,4 @@
 "NSMicrophoneUsageDescription" = "StempelTakt benötigt das Mikrofon, um deine gesprochenen Schichtzeiten aufzunehmen.";
 "NSSpeechRecognitionUsageDescription" = "Die Spracherkennung wandelt deine Angaben in eine Schicht um. Audiodaten können dazu an Apple gesendet werden.";
+
+"NSFaceIDUsageDescription" = "Teamdaten mit Face ID entsperren.";

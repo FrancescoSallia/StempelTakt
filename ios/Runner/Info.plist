@@ -32,6 +32,8 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+    <key>NSFaceIDUsageDescription</key>
+    <string>Teamdaten mit Face ID entsperren.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>StempelTakt benötigt das Mikrofon, um deine gesprochenen Schichtzeiten aufzunehmen.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

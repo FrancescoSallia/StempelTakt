@@ -11,7 +11,7 @@ class StringsDe extends AppStrings {
   String get eraseWord => 'LÖSCHEN';
   @override
   String get eraseWarning =>
-      'Alle Schichten einschließlich einer laufenden Schicht, Profil, Einstellungen und Einwilligungen werden dauerhaft gelöscht. Die Einrichtung startet neu. Exportierte PDFs bleiben erhalten.';
+      'Auch Teamdaten und laufende Teamtimer werden gelöscht. Alle Schichten einschließlich einer laufenden Schicht, Profil, Einstellungen und Einwilligungen werden dauerhaft gelöscht. Die Einrichtung startet neu. Exportierte PDFs bleiben erhalten.';
   @override
   String get erasePrompt => 'Zur Bestätigung LÖSCHEN eingeben';
   @override
@@ -569,6 +569,7 @@ class StringsDe extends AppStrings {
   String get privacyHeading => 'Datenschutzerklärung';
   @override
   List<String> get privacyParagraphs => const [
+        'Im Unternehmermodus speichern Sie Mitarbeiterprofile, Löhne, Zeiten, Pausen, Notizen und Korrekturen lokal. Informieren Sie das Team und beschränken Sie Zugriff und Aufbewahrung. Die optionale Gerätesperre nutzt die Systemauthentifizierung. Der Sperrbildschirm zeigt nur Teamzahlen und die Zeit seit dem frühesten laufenden Start.',
         'Verantwortlich: [Name / Firma, Anschrift, E-Mail – bitte vor Veröffentlichung eintragen].',
         'StempelTakt arbeitet offline-first. Alle Arbeitszeiten, Stempel-Ereignisse, Stundensätze, Rundungs- und Spracheinstellungen werden ausschließlich lokal auf Ihrem Gerät in einer SQLite-Datenbank (Drift) gespeichert.',
         'StempelTakt synchronisiert Ihre Schichten nicht mit einem Server. Die App enthält keine Werbung, keine Tracker und keine Analyse-Dienste.',
@@ -580,17 +581,17 @@ class StringsDe extends AppStrings {
   String get agbHeading => 'Allgemeine Nutzungsbedingungen (AGB)';
   @override
   List<String> get agbParagraphs => const [
-        'StempelTakt ist ein persönliches Werkzeug zur Dokumentation von Arbeitszeiten und zur unverbindlichen Vorabberechnung von Vergütungsansprüchen anhand selbst gewählter Rundungsregeln.',
+        'StempelTakt ist ein Werkzeug für Privatpersonen und Betriebe zur Dokumentation von Arbeitszeiten und zur unverbindlichen Vorabberechnung von Vergütungsansprüchen anhand selbst gewählter Rundungsregeln.',
         'Die Berechnungen sind Hilfswerte. Maßgeblich sind Ihr Arbeitsvertrag, geltende Gesetze und Tarifverträge sowie die Abrechnung Ihres Arbeitgebers.',
         'Haftungshinweis: Die App ersetzt keine steuerliche, arbeitsrechtliche oder lohnbuchhalterische Beratung. Nutzer sind selbst dafür verantwortlich, erfasste Zeiten und Exporte vor der Weitergabe auf Vollständigkeit und Richtigkeit zu prüfen.',
-        'Datensicherung: Da alle Daten ausschließlich lokal gespeichert werden, sind Sie für eigene Sicherungen verantwortlich (z. B. durch regelmäßigen PDF-Export). Bei Verlust oder Defekt des Geräts oder bei Deinstallation sind die Daten nicht wiederherstellbar.',
+        'Sichern Sie Teamdaten bei Bedarf verschlüsselt in einer lokalen Datei. Die Wiederherstellung erfordert das Passwort und einen leeren Betrieb. Private Daten und externe PDF-Dateien sind nicht enthalten.',
         'Anbieter-Angaben und Haftungsbeschränkungen: [bitte vor Veröffentlichung anwaltlich prüfen und ergänzen].',
       ];
   @override
   String get storeHeading => 'App-Store- & Google-Play-Hinweise';
   @override
   List<String> get storeParagraphs => const [
-        'Berechtigungen werden zweckgebunden erklärt: Mikrofon (und Spracherkennung auf iOS) ausschließlich für die optionale Sprachsteuerung; Dateifreigabe ausschließlich für den PDF-Export auf Ihren Wunsch.',
+        'Berechtigungen werden zweckgebunden erklärt: Mikrofon (und Spracherkennung auf iOS) ausschließlich für die optionale Sprachsteuerung; Dateiauswahl für PDF und verschlüsselte Teamsicherungen auf Ihren Wunsch.',
         'Wird eine Berechtigung verweigert, bleibt die Kernfunktion der manuellen Stempel- und Zeiterfassung vollständig nutzbar.',
         'Sie behalten jederzeit die volle Datenhoheit: Einträge lassen sich einzeln bearbeiten, löschen oder lokal als PDF sichern.',
         'Datenschutz-Angaben in den Stores: Es werden keine Daten an den Anbieter übermittelt und keine Daten mit Dritten geteilt.',
@@ -625,7 +626,7 @@ class StringsDe extends AppStrings {
         TourStep.rounding =>
           'Legen Sie Ihren Stundensatz fest und wie gerundet wird, z. B. auf halbe oder volle Stunden ab einem Schwellenwert. Die Rechenvorschau zeigt sofort das Ergebnis.',
         TourStep.legalHelp =>
-          'Hier ändern Sie die Sprache, lesen die Hinweise oder starten die Anleitung erneut. Das Löschen aller Daten erfordert die Eingabe LÖSCHEN.',
+          'Oben wechseln Sie zum Unternehmermodus für Mitarbeiter, Teamzeiten und Berichte. Hier ändern Sie die Sprache, lesen die Hinweise oder starten die Anleitung erneut. Das Löschen aller Daten erfordert die Eingabe LÖSCHEN.',
       };
   @override
   String get tourNext => 'Weiter';

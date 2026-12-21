@@ -11,7 +11,7 @@ class StringsIt extends AppStrings {
   String get eraseWord => 'ELIMINA';
   @override
   String get eraseWarning =>
-      'Eliminerai definitivamente i turni salvati, il turno in corso, il profilo, le impostazioni e i consensi. La configurazione ripartirà. I PDF già esportati resteranno disponibili.';
+      'Verranno eliminati anche i dati e i timer attivi del team. Eliminerai definitivamente i turni salvati, il turno in corso, il profilo, le impostazioni e i consensi. La configurazione ripartirà. I PDF già esportati resteranno disponibili.';
   @override
   String get erasePrompt => 'Digita ELIMINA per confermare';
   @override
@@ -562,6 +562,7 @@ class StringsIt extends AppStrings {
   String get privacyHeading => 'Informativa sulla privacy';
   @override
   List<String> get privacyParagraphs => const [
+        'La modalità impresa salva localmente profili, tariffe, turni, pause, note e correzioni. Informa il personale e limita accesso e conservazione. Il blocco opzionale usa il sistema operativo. La schermata di blocco del team mostra solo i conteggi e il tempo dal primo turno attivo.',
         'Titolare del trattamento [nome o azienda, indirizzo ed e-mail da completare prima della pubblicazione].',
         'StempelTakt funziona offline. Orari, timbrature, paghe, arrotondamenti e lingua sono salvati in un database SQLite locale (Drift).',
         'StempelTakt non sincronizza i turni con server esterni e non contiene pubblicità, tracciamento o strumenti di analisi.',
@@ -573,17 +574,17 @@ class StringsIt extends AppStrings {
   String get agbHeading => 'Condizioni d’uso';
   @override
   List<String> get agbParagraphs => const [
-        'StempelTakt è uno strumento personale per registrare le ore lavorate e stimare il compenso in base alle regole di arrotondamento scelte.',
+        'StempelTakt è uno strumento per privati e imprese per registrare le ore lavorate e stimare il compenso in base alle regole di arrotondamento scelte.',
         'I calcoli sono indicativi. Fanno fede il contratto di lavoro, la legge applicabile, i contratti collettivi e la busta paga del datore di lavoro.',
         'L’app non sostituisce la consulenza fiscale, giuslavoristica o retributiva. Verifica la completezza e la correttezza degli orari e dei documenti prima di condividerli.',
-        'I dati sono locali. Spetta a te creare copie di sicurezza, per esempio esportando regolarmente i PDF. In caso di perdita o danno del dispositivo o disinstallazione, i dati non possono essere ripristinati.',
+        'Puoi salvare un backup cifrato locale del team. Per ripristinarlo servono password e azienda vuota. I dati della modalità privata e i PDF esterni sono esclusi.',
         'Dati del fornitore e limiti di responsabilità [da verificare con un legale e completare prima della pubblicazione].',
       ];
   @override
   String get storeHeading => 'Informazioni su App Store e Google Play';
   @override
   List<String> get storeParagraphs => const [
-        'Il microfono e il riconoscimento vocale su iOS servono solo per i comandi vocali facoltativi. La condivisione dei file avviene solo per esportare PDF su richiesta.',
+        'Il microfono e il riconoscimento vocale su iOS servono solo per i comandi vocali facoltativi. Puoi scegliere file per PDF e backup cifrati del team.',
         'Se neghi un permesso, la timbratura e la registrazione manuale restano disponibili.',
         'Puoi modificare o eliminare le registrazioni e salvarle in PDF sul dispositivo.',
         'Dichiarazioni sulla privacy degli store. Nessun dato viene inviato al fornitore dell’app o condiviso con terzi dall’app.',
@@ -618,7 +619,7 @@ class StringsIt extends AppStrings {
         TourStep.rounding =>
           'Imposta la paga oraria e l’arrotondamento. L’anteprima mostra subito il risultato.',
         TourStep.legalHelp =>
-          'Qui puoi cambiare lingua, leggere le condizioni, ripetere la guida o cancellare i dati digitando ELIMINA.',
+          'In alto puoi passare alla modalità impresa per gestire dipendenti, orari e rapporti. Qui puoi cambiare lingua, leggere le condizioni, ripetere la guida o cancellare i dati digitando ELIMINA.',
       };
   @override
   String get tourNext => 'Avanti';
