@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nur die Karte erhält einen weißen Hintergrund. Das kleine Systemsymbol
+     verwendet denselben Vektor mit transparentem Hintergrund. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="38dp" android:height="38dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFF" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/shift_symbol"
+        android:width="34dp" android:height="34dp" android:gravity="center" />
+</layer-list>

@@ -152,6 +152,6 @@ class PdfReportService {
   /// Baut das PDF und öffnet den System-Dialog zum Speichern/Teilen.
   Future<void> shareReport(ReportData report) async {
     final bytes = await build(report);
-    await Printing.sharePdf(bytes: bytes, filename: report.fileName);
+    await Printing.sharePdf(bytes: bytes, filename: report.fileName, subject: report.title);
   }
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app_theme.dart';
@@ -151,7 +151,11 @@ class _VoiceSheetState extends ConsumerState<VoiceSheet> {
           if (failed) _error = s.voiceUnavailable;
         });
       },
-      localeId: language == AppLanguage.de ? 'de_DE' : 'en_US',
+      localeId: switch (language) {
+        AppLanguage.de => 'de_DE',
+        AppLanguage.en => 'en_US',
+        AppLanguage.it => 'it_IT'
+      },
       onResult: (words, isFinal) {
         if (!mounted || session != _session) return;
         _controller.text = words.isEmpty ? '' : words[0].toUpperCase() + words.substring(1);

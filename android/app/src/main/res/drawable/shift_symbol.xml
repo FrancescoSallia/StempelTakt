@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ohne die Sicherheitsränder des Launcher-Icons bleibt das Zeichen auch
+     in der Statusleiste erkennbar. Android färbt dort die Silhouette ein. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="600" android:viewportHeight="600">
+    <!-- Krone, seitlicher Drücker und offener Uhrenring -->
+    <path android:fillColor="@color/stempeltakt_ink"
+        android:pathData="M187,47 H300 V88 H272 V125 H216 V88 H187 Z
+            M397,105 L449,154 L428,175 L418,166 L397,189 L365,160 L388,136 L377,126 Z
+            M267,553 H246 A219,219 0,1 1,409 187 Q386,189 366,200
+            A179,179 0,1 0,246 513 H267 Z"/>
+    <!-- Zifferblatt und Zeiger -->
+    <path android:fillColor="@color/stempeltakt_ink"
+        android:pathData="M236,172 H253 V212 H236 Z M82,325 H124 V343 H82 Z
+            M123,224 L135,212 L164,241 L152,253 Z
+            M123,445 L152,416 L164,428 L135,457 Z
+            M200,373 L227,316 L338,234 L257,348 Z"/>
+    <!-- Stempelgriff und Fuß -->
+    <path android:fillColor="@color/stempeltakt_ink"
+        android:pathData="M357,253 C352,185 488,185 483,253
+            L456,393 H385 Z M267,412 H574 V492 H267 Z M287,511 H554 V547 H287 Z"/>
+</vector>

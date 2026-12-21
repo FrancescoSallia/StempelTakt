@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app_theme.dart';
 import '../../core/formatters.dart';
 import '../../core/models.dart';
+import '../../l10n/app_strings.dart';
 import '../../core/report_builder.dart';
 import '../../core/time_calculator.dart';
 import '../../state/providers.dart';
@@ -55,8 +56,8 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
     if (_kind == PeriodKind.range) {
       final picked = await showDateRangePicker(
         context: context,
-        firstDate: DateTime(2020),
-        lastDate: DateTime(2100),
+        firstDate: DateTime(1),
+        lastDate: DateTime(9999, 12, 31),
         initialDateRange: DateTimeRange(start: _rangeStart, end: _rangeEnd),
       );
       if (!mounted || picked == null) return;
@@ -68,8 +69,8 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
       final picked = await showDatePicker(
         context: context,
         initialDate: _anchor,
-        firstDate: DateTime(2020),
-        lastDate: DateTime(2100),
+        firstDate: DateTime(1),
+        lastDate: DateTime(9999, 12, 31),
       );
       if (mounted && picked != null) setState(() => _anchor = picked);
     }
@@ -81,7 +82,6 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
     final s = ref.read(stringsProvider);
     final settings = ref.read(currentSettingsProvider);
     final messenger = ScaffoldMessenger.of(context);
-    setState(() => _exporting = true);
     try {
       final report = buildReport(
         s: s,
@@ -92,11 +92,37 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
         settings: settings,
         generatedAt: DateTime.now(),
       );
+      // Das Betriebssystem verwaltet die Ziele im Teilen-Menü. Daher folgt
+      // auch die Bestätigung der Gerätesprache. Das PDF bleibt in der App-Sprache.
+      final code = View.of(context).platformDispatcher.locale.languageCode;
+      final dialogLanguage =
+          AppLanguage.values.firstWhere((l) => l.code == code, orElse: () => settings.language);
+      final dialog = AppStrings.of(dialogLanguage);
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(dialog.sharePdf),
+          content: Text([
+            dialog.reportPeriod(_kind, _anchor, _rangeStart, _rangeEnd),
+            if (_company != null)
+              _company!.isEmpty ? dialog.noCompany : _company!
+            else if (shifts.any((shift) => shift.company.isNotEmpty))
+              dialog.allCompanies,
+            dialog.shiftsCount(shifts.length),
+          ].join('\n')),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(dialog.cancel)),
+            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(dialog.exportPdf)),
+          ],
+        ),
+      );
+      if (confirmed != true || !mounted) return;
+      setState(() => _exporting = true);
       await PdfReportService().shareReport(report);
     } catch (_) {
       messenger.showSnackBar(SnackBar(content: Text(s.pdfFailedMessage)));
     } finally {
-      if (mounted) setState(() => _exporting = false);
+      if (mounted && _exporting) setState(() => _exporting = false);
     }
   }
 

@@ -1,11 +1,12 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app_theme.dart';
 import 'core/models.dart';
 import 'features/common/widgets.dart';
 import 'features/consent/consent_screen.dart';
+import 'features/punch/shift_activity.dart';
 import 'features/shell/home_shell.dart';
 import 'features/settings/profile_screen.dart';
 import 'state/providers.dart';
@@ -17,6 +18,11 @@ class StempelTaktApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (!kIsWeb &&
+        (defaultTargetPlatform == TargetPlatform.iOS ||
+            defaultTargetPlatform == TargetPlatform.android)) {
+      ref.watch(shiftActivityProvider);
+    }
     final settings = ref.watch(settingsProvider);
     final language = ref.watch(currentSettingsProvider).language;
 
@@ -26,11 +32,8 @@ class StempelTaktApp extends ConsumerWidget {
       theme: buildAppTheme(),
       locale: Locale(language.code),
       supportedLocales: [for (final l in AppLanguage.values) Locale(l.code)],
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
+      // Enthält auch die Übersetzungen für Cupertino und die Basis-Widgets.
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       // Erst die geladenen Einstellungen entscheiden über den Zugang. Die
       // vorläufigen Sprachvorgaben sagen nichts über eine frühere Zustimmung
       // aus.

@@ -1,17 +1,17 @@
 name: stempeltakt
-description: StempelTakt – Zeiterfassung mit Rundung, Verdienstberechnung, Kalender, PDF-Export und Sprachsteuerung (offline, Deutsch & Englisch).
+description: StempelTakt – Zeiterfassung mit Rundung, Verdienstberechnung, Kalender, PDF-Export und Sprachsteuerung (offline, Deutsch, Englisch und Italienisch).
 publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.5.0
-  flutter: '>=3.27.0'
+  sdk: ^3.13.0
+  flutter: '>=3.47.0'
 
 dependencies:
   flutter:
     sdk: flutter
-  flutter_localizations:
-    sdk: flutter
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
 
   # State Management
   flutter_riverpod: ^2.6.1

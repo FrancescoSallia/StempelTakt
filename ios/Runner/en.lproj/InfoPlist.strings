@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "StempelTakt uses the microphone to record the shift times you dictate.";
+"NSSpeechRecognitionUsageDescription" = "Speech recognition turns your words into a shift entry. Audio may be sent to Apple for processing.";

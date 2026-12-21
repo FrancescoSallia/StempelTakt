@@ -188,6 +188,16 @@ class AppDatabase extends _$AppDatabase {
 
   // ── Einstellungen ─────────────────────────────────────────────────────
 
+  /// Nur nach bestätigter Löschung aufrufen, niemals beim Start oder Update.
+  /// Die Transaktion verhindert einen teilweise gelöschten Datenbestand und
+  /// liefert den beobachtenden Widgets direkt den neuen Einrichtungszustand.
+  Future<void> eraseLocalData() => transaction(() async {
+        await delete(activePunchRows).go();
+        await delete(shiftRows).go();
+        await delete(settingsRows).go();
+        await into(settingsRows).insert(SettingsRowsCompanion.insert());
+      });
+
   Stream<AppSettings> watchSettings() => select(settingsRows).watchSingleOrNull().map(_toSettings);
 
   Future<AppSettings> loadSettings() async =>

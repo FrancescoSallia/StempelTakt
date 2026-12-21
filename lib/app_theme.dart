@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Farbschema von StempelTakt: Weiß & Dunkelblau (aus dem Logo).
 abstract final class AppColors {

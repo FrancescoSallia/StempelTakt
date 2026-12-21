@@ -88,7 +88,8 @@ ReportData buildReport({
       if (company.isNotEmpty) '${s.companyLabel}: $company',
       if (mixed) '${s.companyLabel}: ${s.allCompanies}',
       if (selectedCompany == '' && !mixed && company.isEmpty) '${s.companyLabel}: ${s.noCompany}',
-      if (profile.name.trim().isNotEmpty) 'Name: ${profile.name.trim()}',
+      if (profile.name.trim().isNotEmpty)
+        '${lang == AppLanguage.it ? 'Nome' : 'Name'}: ${profile.name.trim()}',
       '${s.pdfPeriod}: $periodLabel',
       '${s.pdfCreated}: ${s.formatDateTime(generatedAt)}',
       if (rates.length == 1)

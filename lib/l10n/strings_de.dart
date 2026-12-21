@@ -6,6 +6,20 @@ import 'app_strings.dart';
 /// Deutsche Texte.
 class StringsDe extends AppStrings {
   @override
+  String get eraseAll => 'Alle Daten löschen';
+  @override
+  String get eraseWord => 'LÖSCHEN';
+  @override
+  String get eraseWarning =>
+      'Alle Schichten einschließlich einer laufenden Schicht, Profil, Einstellungen und Einwilligungen werden dauerhaft gelöscht. Die Einrichtung startet neu. Exportierte PDFs bleiben erhalten.';
+  @override
+  String get erasePrompt => 'Zur Bestätigung LÖSCHEN eingeben';
+  @override
+  String get pickMonth => 'Monat und Jahr auswählen';
+  @override
+  String get sharePdf => 'PDF teilen oder speichern';
+
+  @override
   String companyExample(String name) =>
       'Heute bei $name von 9 bis 17 Uhr, davon zwei Stunden Überstunden';
   @override
@@ -37,7 +51,8 @@ class StringsDe extends AppStrings {
   @override
   String get profileTitle => 'Arbeitsprofil';
   @override
-  String get setupHelp => 'Sie können diese Angaben später jederzeit in den Einstellungen ändern.';
+  String get setupHelp =>
+      'Sie können diese Angaben später in den Einstellungen ändern. Tippen Sie im Kalender auf den Monat, um das Jahr zu wechseln. In den Einstellungen können Sie Ihre Daten mit einer Texteingabe löschen.';
   @override
   String get profileDetails => 'Name und Stundensatz';
   @override
@@ -602,7 +617,7 @@ class StringsDe extends AppStrings {
         TourStep.voice =>
           'Per Sprache tragen Sie Schichten nach: „Heute von 9 bis 17 Uhr, davon zwei Stunden Überstunden“. Sie bestätigen den Eintrag vor dem Speichern.',
         TourStep.calendar =>
-          'Tage mit Stempelung sind dunkelblau markiert, Tage ohne Stempelung bleiben hell. Tippen Sie auf einen Tag, um Schichten zu sehen, zu bearbeiten oder nachzutragen.',
+          'Tippen Sie auf den Monatsnamen, um durch Monate und Jahre zu scrollen. „Heute“ springt zurück. Hellblau markiert heute, Dunkelblau Arbeitstage. Treffen beide zu, ist der Tag zweifarbig.',
         TourStep.analytics =>
           'Wählen Sie Tag, Woche, Monat, Jahr oder einen freien Zeitraum. Mit dem Unternehmensfilter sehen Sie die jeweiligen Zeiten und Verdienste.',
         TourStep.export =>
@@ -610,7 +625,7 @@ class StringsDe extends AppStrings {
         TourStep.rounding =>
           'Legen Sie Ihren Stundensatz fest und wie gerundet wird, z. B. auf halbe oder volle Stunden ab einem Schwellenwert. Die Rechenvorschau zeigt sofort das Ergebnis.',
         TourStep.legalHelp =>
-          'Hier wechseln Sie die Sprache, lesen AGB und Datenschutz erneut und können diese Anleitung jederzeit noch einmal abspielen.',
+          'Hier ändern Sie die Sprache, lesen die Hinweise oder starten die Anleitung erneut. Das Löschen aller Daten erfordert die Eingabe LÖSCHEN.',
       };
   @override
   String get tourNext => 'Weiter';

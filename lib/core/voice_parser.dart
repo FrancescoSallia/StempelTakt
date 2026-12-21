@@ -1,4 +1,4 @@
-/// Parser für gesprochene Befehle in Deutsch und Englisch (reine Dart-Logik).
+/// Parser für gesprochene Befehle in Deutsch, Englisch und Italienisch (reine Dart-Logik).
 ///
 /// Beispiele:
 /// - „Bitte trage mich für diesen Tag von 09:00 bis 17:00 Uhr ein“
@@ -6,7 +6,7 @@
 /// - „Am 12.05.2026 von 10 bis 14:30 eintragen“
 /// - "Log me in from 9am to 5pm yesterday"
 ///
-/// Der Parser erkennt beide Sprachen unabhängig von der App-Sprache, damit
+/// Der Parser erkennt alle drei Sprachen unabhängig von der App-Sprache, damit
 /// Nutzer auch dann verstanden werden, wenn sie in der anderen Sprache sprechen.
 library;
 
@@ -74,13 +74,13 @@ class VoiceParseResult {
 const _time = r'(\d{1,2})(?:[:.](\d{2})|\s*uhr(?:\s*(\d{2}))?)?\s*(a\.?m\.?|p\.?m\.?)?';
 
 final RegExp _rangeRegex = RegExp(
-  '$_time\\s*(?:uhr\\s*)?(?:bis|-|–|—|to|until|till|through)\\s*$_time',
+  '$_time\\s*(?:uhr\\s*)?(?:bis|-|–|—|alle|all’|a|to|until|till|through)\\s*$_time',
   caseSensitive: false,
 );
 
 final RegExp _isoDateRegex = RegExp(r'\b(\d{4})-(\d{1,2})-(\d{1,2})\b');
-final RegExp _germanDateRegex = RegExp(
-  r'\b(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})?(?!\d)',
+final RegExp _dayFirstDateRegex = RegExp(
+  r'\b(\d{1,2})[./](\d{1,2})[./](\d{4}|\d{2})?(?!\d)',
 );
 
 /// Erstellt aus dem gesprochenen Text einen Schichtvorschlag zur Bestätigung.
@@ -122,10 +122,10 @@ VoiceParseResult parseVoiceCommand(String rawTranscript,
     // Das Datum vor der Zeitsuche entfernen. Sonst könnte etwa der Teil
     // „05-12“ eines ISO-Datums als eigene Schicht erkannt werden.
     text = text.replaceRange(explicit.start, explicit.end, ' ');
-  } else if (RegExp(r'vorgestern|day before yesterday').hasMatch(text)) {
+  } else if (RegExp(r'vorgestern|day before yesterday|altro ieri|altroieri').hasMatch(text)) {
     date = today.subtract(const Duration(days: 2));
     dateKind = VoiceDateKind.dayBeforeYesterday;
-  } else if (RegExp(r'gestern|yesterday').hasMatch(text)) {
+  } else if (RegExp(r'gestern|yesterday|ieri').hasMatch(text)) {
     date = DateTime(today.year, today.month, today.day - 1);
     dateKind = VoiceDateKind.yesterday;
   } else if (_mentionsTomorrow(text)) {
@@ -135,6 +135,40 @@ VoiceParseResult parseVoiceCommand(String rawTranscript,
   // "heute", "today", "diesen Tag", "this day" → bleibt heute (Standard).
 
   // --- 2. Zeitspanne ----------------------------------------------------
+  // Italienische Spracherkennung schreibt Uhrzeiten teils als Wörter.
+  // Nur im Zeitabschnitt umwandeln, damit eigene Schichtnamen intakt bleiben.
+  text = text
+      .replaceAll("all'", "all’")
+      .replaceAllMapped(RegExp(r"\b(dalle|alle|dall['’]|all['’])\s*([a-zé]+)(?![a-zé])"), (match) {
+    const hours = [
+      'zero',
+      'una',
+      'due',
+      'tre',
+      'quattro',
+      'cinque',
+      'sei',
+      'sette',
+      'otto',
+      'nove',
+      'dieci',
+      'undici',
+      'dodici',
+      'tredici',
+      'quattordici',
+      'quindici',
+      'sedici',
+      'diciassette',
+      'diciotto',
+      'diciannove',
+      'venti',
+      'ventuno',
+      'ventidue',
+      'ventitré'
+    ];
+    final hour = hours.indexOf(match[2]!);
+    return hour < 0 ? match[0]! : '${match[1]} $hour';
+  });
   final match = _rangeRegex.firstMatch(text);
   if (match == null) {
     return VoiceParseResult.failure(VoiceParseError.noTimeRange, date: date);
@@ -205,6 +239,17 @@ VoiceParseResult parseVoiceCommand(String rawTranscript,
 /// Kategorie (z. B. Nachtschicht) nicht überschreiben.
 ({int? minutes, String remaining})? _readOvertime(String text, int duration) {
   const words = {
+    'una': '1',
+    'uno': '1',
+    'due': '2',
+    'tre': '3',
+    'quattro': '4',
+    'cinque': '5',
+    'sei': '6',
+    'sette': '7',
+    'otto': '8',
+    'nove': '9',
+    'dieci': '10',
     'keine': '0',
     'ohne': '0',
     'no': '0',
@@ -234,17 +279,17 @@ VoiceParseResult parseVoiceCommand(String rawTranscript,
     'ten': '10'
   };
   final normalized = text.replaceAllMapped(RegExp(r'\b[a-zäöüß]+\b'), (m) => words[m[0]] ?? m[0]!);
-  const marker = r'(?:überstunden?|ueberstunden?|überstd\.?|overtime)';
+  const marker = r'(?:überstunden?|ueberstunden?|überstd\.?|overtime|straordinar[io])';
   const quantity =
-      r'(-?\d+(?:[.,:]\d+)?)\s*(stunden?|std\.?|h(?:ou)?rs?|hours?|h|minuten?|min\.?|minutes?)?';
+      r'(-?\d+(?:[.,:]\d+)?)\s*(stunden?|std\.?|h(?:ou)?rs?|hours?|h|minuten?|min\.?|minutes?|minuti|ore|ora)?';
   final match = RegExp(r'(?<![\d.,:-])' +
               quantity +
-              r'\s*,?\s*(?:(?:davon|von denen|of which|are|as|sind|waren|of|als)\s+)*' +
+              r'\s*,?\s*(?:(?:di|davon|von denen|of which|are|as|sind|waren|of|als)\s+)*' +
               marker)
           .firstMatch(normalized) ??
       RegExp(marker + r'\s*[:=]?\s*' + quantity).firstMatch(normalized);
   if (match == null) {
-    if (RegExp(r'(davon|von denen|of which|minus|-\d).*' + marker).hasMatch(normalized)) {
+    if (RegExp(r'(di cui|davon|von denen|of which|minus|-\d).*' + marker).hasMatch(normalized)) {
       return null;
     }
     return (minutes: null, remaining: text);
@@ -279,7 +324,7 @@ _Hm? _readTime(RegExpMatch m, int g) {
   return _Hm(hour, minute);
 }
 
-/// Sucht zuerst ein ISO-Datum, dann eine deutsche Schreibweise. Die
+/// Sucht zuerst ein ISO-Datum, dann die deutsche oder italienische Schreibweise. Die
 /// Fundstelle erlaubt es, nur das Datum aus dem Befehl zu entfernen.
 ({DateTime date, int start, int end})? _extractExplicitDate(
   String text,
@@ -294,7 +339,7 @@ _Hm? _readTime(RegExpMatch m, int g) {
     );
     if (date != null) return (date: date, start: iso.start, end: iso.end);
   }
-  final de = _germanDateRegex.firstMatch(text);
+  final de = _dayFirstDateRegex.firstMatch(text);
   if (de != null) {
     final rawYear = de.group(3);
     // Fehlt das Jahr, gilt das Bezugsjahr. Zwei Ziffern stehen für die Jahre
@@ -323,7 +368,7 @@ DateTime? _validDate(int year, int month, int day) {
 
 /// "morgen" = Folgetag, aber nicht in „Guten Morgen“, „heute Morgen“ o. Ä.
 bool _mentionsTomorrow(String text) {
-  if (text.contains('tomorrow')) return true;
+  if (text.contains('tomorrow') || text.contains('domani')) return true;
   final cleaned = text
       .replaceAll(RegExp(r'guten\s+morgen'), ' ')
       .replaceAll(RegExp(r'(heute|gestern)\s+morgen'), ' ');
@@ -345,19 +390,23 @@ ShiftCategory _profileCategory(String text, WorkProfile profile) {
 /// Bei mehreren Treffern gewinnt die erste passende Kategorie. So haben
 /// Überstunden Vorrang vor der Tageszeit der Schicht.
 ShiftCategory _detectCategory(String text) {
-  if (text.contains('überstunden') || RegExp(r'\bovertime\b').hasMatch(text)) {
+  if (text.contains('straordinar') ||
+      text.contains('überstunden') ||
+      RegExp(r'\bovertime\b').hasMatch(text)) {
     return ShiftCategory.overtime;
   }
-  if (text.contains('früh') || RegExp(r'\bearly\b').hasMatch(text)) {
+  if (text.contains('mattina') || text.contains('früh') || RegExp(r'\bearly\b').hasMatch(text)) {
     return ShiftCategory.early;
   }
-  if (text.contains('spät') || RegExp(r'\blate\b').hasMatch(text)) {
+  if (text.contains('pomeriggio') || text.contains('spät') || RegExp(r'\blate\b').hasMatch(text)) {
     return ShiftCategory.late;
   }
-  if (text.contains('nacht') || RegExp(r'\bnight\b').hasMatch(text)) {
+  if (text.contains('notte') || text.contains('nacht') || RegExp(r'\bnight\b').hasMatch(text)) {
     return ShiftCategory.night;
   }
-  if (text.contains('projekt') || RegExp(r'\bproject\b').hasMatch(text)) {
+  if (text.contains('progetto') ||
+      text.contains('projekt') ||
+      RegExp(r'\bproject\b').hasMatch(text)) {
     return ShiftCategory.project;
   }
   return ShiftCategory.regular;

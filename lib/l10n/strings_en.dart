@@ -6,6 +6,20 @@ import 'app_strings.dart';
 /// English texts.
 class StringsEn extends AppStrings {
   @override
+  String get eraseAll => 'Delete all data';
+  @override
+  String get eraseWord => 'DELETE';
+  @override
+  String get eraseWarning =>
+      'This permanently deletes all shifts including any active shift, your profile, settings and consent. Setup restarts. Exported PDFs are kept.';
+  @override
+  String get erasePrompt => 'Type DELETE to confirm';
+  @override
+  String get pickMonth => 'Choose month and year';
+  @override
+  String get sharePdf => 'Share or save PDF';
+
+  @override
   String companyExample(String name) =>
       'Today at $name from 9 am to 5 pm, including two hours of overtime';
   @override
@@ -37,7 +51,8 @@ class StringsEn extends AppStrings {
   @override
   String get profileTitle => 'Work profile';
   @override
-  String get setupHelp => 'You can change these details in Settings at any time.';
+  String get setupHelp =>
+      'You can edit these details in Settings. Tap the month in Calendar to change the year. Deleting all data in Settings requires typed confirmation.';
   @override
   String get profileDetails => 'Name and hourly rate';
   @override
@@ -597,7 +612,7 @@ class StringsEn extends AppStrings {
         TourStep.voice =>
           'Add shifts by voice: "Today from 9 am to 5 pm, including two hours of overtime". You confirm the entry before it is saved.',
         TourStep.calendar =>
-          'Days with a punch are filled dark blue, days without a punch stay light. Tap a day to view, edit or add shifts.',
+          'Tap the month to scroll through months and years. Today takes you back. Light blue marks today, navy marks workdays. Both colors appear if you worked today.',
         TourStep.analytics =>
           'Select a day, week, month, year or custom period. Filter by company to see its hours and earnings.',
         TourStep.export =>
@@ -605,7 +620,7 @@ class StringsEn extends AppStrings {
         TourStep.rounding =>
           'Set your hourly rate and how time is rounded, e.g. to half or full hours from a threshold. The preview shows the result instantly.',
         TourStep.legalHelp =>
-          'Switch the language here, re-read the terms and privacy policy, and replay this tour whenever you like.',
+          'Change languages, read the terms or replay the tour. To delete all data you must type DELETE.',
       };
   @override
   String get tourNext => 'Next';

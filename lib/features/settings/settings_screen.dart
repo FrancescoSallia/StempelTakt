@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -10,6 +10,7 @@ import '../../state/providers.dart';
 import '../common/widgets.dart';
 import '../legal/legal_sheet.dart';
 import 'language_selector.dart';
+import 'erase_data.dart';
 import 'profile_screen.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -365,6 +366,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                 ),
               ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          SectionCard(
+            title: s.eraseAll,
+            child: OutlinedButton.icon(
+              key: const Key('erase-data'),
+              onPressed: () => confirmEraseData(context, ref),
+              style: OutlinedButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
+              icon: const Icon(Icons.delete_forever_outlined),
+              label: Text(s.eraseAll),
             ),
           ),
           const SizedBox(height: 12),

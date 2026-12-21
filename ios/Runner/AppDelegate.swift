@@ -15,5 +15,6 @@ import UIKit
   // zugreifen.
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    ShiftActivity.register(with: engineBridge.pluginRegistry)
   }
 }

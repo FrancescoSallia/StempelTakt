@@ -2,11 +2,13 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>NSMicrophoneUsageDescription</key>
-    <string>StempelTakt benötigt das Mikrofon, um deine gesprochenen Schichtzeiten aufzunehmen.</string>
-    <key>NSSpeechRecognitionUsageDescription</key>
-    <string>Die Spracherkennung wandelt deine Angaben in eine Schicht um. Audiodaten können dazu an Apple gesendet werden.</string>
-    <key>CADisableMinimumFrameDurationOnPhone</key>
+    <key>CFBundleLocalizations</key>
+    <array>
+        <string>de</string>
+        <string>en</string>
+        <string>it</string>
+    </array>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
@@ -29,6 +31,12 @@
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>StempelTakt benötigt das Mikrofon, um deine gesprochenen Schichtzeiten aufzunehmen.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Die Spracherkennung wandelt deine Angaben in eine Schicht um. Audiodaten können dazu an Apple gesendet werden.</string>
+	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>
 	<dict>

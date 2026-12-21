@@ -32,8 +32,8 @@ String formatNumber(
   final intPart = (scaled ~/ factor).toString();
   final fracPart = decimals == 0 ? '' : (scaled % factor).toString().padLeft(decimals, '0');
 
-  final groupSep = lang == AppLanguage.de ? '.' : ',';
-  final decimalSep = lang == AppLanguage.de ? ',' : '.';
+  final groupSep = lang != AppLanguage.en ? '.' : ',';
+  final decimalSep = lang != AppLanguage.en ? ',' : '.';
 
   final grouped = grouping ? _group(intPart, groupSep) : intPart;
   final body = decimals == 0 ? grouped : '$grouped$decimalSep$fracPart';
@@ -58,7 +58,7 @@ String formatCurrency(double value, AppLanguage lang, [AppCurrency currency = Ap
     AppCurrency.gbp => '£',
     _ => currency.code,
   };
-  if (lang == AppLanguage.de) return '$number $unit';
+  if (lang != AppLanguage.en) return '$number $unit';
   return unit.length == 1 ? '$unit$number' : '$unit $number';
 }
 

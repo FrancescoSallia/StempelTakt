@@ -7,7 +7,8 @@ library;
 /// Unterstützte App-Sprachen.
 enum AppLanguage {
   de('de'),
-  en('en');
+  en('en'),
+  it('it');
 
   const AppLanguage(this.code);
 

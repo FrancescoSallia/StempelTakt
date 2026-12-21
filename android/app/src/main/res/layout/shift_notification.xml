@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gleich breite Seiten halten den Timer auch bei langen Schichtnamen mittig. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="48dp"
+    android:gravity="center_vertical" android:orientation="horizontal"
+    android:background="@drawable/shift_panel">
+    <ImageView android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="38dp" android:scaleType="fitCenter"
+        android:src="@drawable/shift_mark" android:importantForAccessibility="no" />
+    <Chronometer android:id="@+id/shift_elapsed" android:layout_width="0dp"
+        android:layout_weight="1.2" android:layout_height="match_parent"
+        android:gravity="center" android:includeFontPadding="false"
+        android:maxLines="1" android:fontFamily="monospace"
+        android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp"
+        android:autoSizeMaxTextSize="19sp" android:autoSizeStepGranularity="1sp"
+        android:textSize="16sp" android:textStyle="bold" android:textColor="#FFFFFF" />
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="match_parent" android:gravity="center"
+        android:paddingEnd="4dp" android:orientation="vertical">
+        <TextView android:id="@+id/shift_category" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end"
+            android:gravity="center" android:includeFontPadding="false"
+            android:textSize="13sp" android:textStyle="bold" android:textColor="#FFFFFF" />
+        <TextView android:id="@+id/shift_since" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end"
+            android:gravity="center" android:includeFontPadding="false"
+            android:textSize="12sp" android:textColor="#E2E8F0" />
+    </LinearLayout>
+</LinearLayout>

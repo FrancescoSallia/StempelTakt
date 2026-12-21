@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/images/logo_full.png" alt="StempelTakt Logo" width="420"/>
 
-  **Arbeitszeit einfach stempeln – offline, zweisprachig, mit Rundung & Verdienstberechnung.**
+  **Arbeitszeit einfach stempeln – offline, auf Deutsch, Englisch und Italienisch, mit Rundung & Verdienstberechnung.**
 
   Flutter · Dart · Riverpod · Drift (SQLite) · Android & iOS
 </div>
@@ -13,10 +13,12 @@
 - [Einblick in die App](#einblick-in-die-app)
 - [Erste Schritte](#erste-schritte)
 - [Stempeln und Schichten bearbeiten](#stempeln-und-schichten-bearbeiten)
+- [Kalender](#kalender)
 - [Überstunden und Spracheingabe](#überstunden-und-spracheingabe)
 - [Arbeitsprofil und Verdienst](#arbeitsprofil-und-verdienst)
 - [Mehrere Unternehmen](#mehrere-unternehmen)
 - [Auswertung und PDF](#auswertung-und-pdf)
+- [Daten löschen](#daten-löschen)
 - [Datenschutz](#datenschutz)
 - [Technologien & Architektur](#technologien--architektur)
 - [Projektstruktur](#projektstruktur)
@@ -34,7 +36,7 @@ Die Vorschauen zeigen die Flutter-Ansichten mit Beispieldaten. Ein Klick öffnet
 
 ## Erste Schritte
 
-1. Wähle Deutsch oder Englisch und lies die AGB, die Datenschutzerklärung und die Berechtigungshinweise. Nach der Zustimmung öffnet sich die Einrichtung.
+1. Wähle Deutsch, English oder Italiano und lies die AGB, die Datenschutzerklärung und die Berechtigungshinweise. Nach der Zustimmung öffnet sich die Einrichtung.
 2. Trage bei Bedarf deinen Namen für den Bericht, die Währung und den Stundensatz ein. Wähle deine Schichtarten und trage auf Wunsch deine Unternehmen ein. Du kannst diesen Schritt überspringen und das Profil später unter **Einstellungen → Stundensatz → Arbeitsprofil und Unternehmen bearbeiten** bearbeiten.
 3. Die kurze Anleitung zeigt die wichtigsten Funktionen. In den Einstellungen kannst du sie erneut starten.
 
@@ -42,9 +44,25 @@ Die Vorschauen zeigen die Flutter-Ansichten mit Beispieldaten. Ein Klick öffnet
 
 Wähle die Schichtart und tippe auf **Schicht starten**. Sobald die App den Start bestätigt, kannst du sie schließen oder das Gerät sperren. StempelTakt speichert die Startzeit und die Konditionen lokal. Der Timer berechnet die verstrichene Zeit beim Öffnen neu. Dafür muss im Hintergrund kein Prozess weiterlaufen.
 
+**Android** – Beim Einstempeln erscheint eine lautlose Benachrichtigung mit Schichtart, Startzeit und laufender Dauer. Erlaube ab Android 13 beim ersten Schichtstart die Benachrichtigungen. Wenn du sie ablehnst, kannst du weiter stempeln und die Berechtigung später in den Android-Einstellungen für StempelTakt aktivieren.
+
+Android zählt die Dauer selbst weiter. Tippe auf die Benachrichtigung, um zur App zurückzukehren. Beim Ausstempeln verschwindet sie. Wenn du die Anzeige weggewischt oder das Gerät neu gestartet hast, öffne StempelTakt erneut. Der Timer verwendet die gespeicherte Startzeit.
+
+Falls dein Sperrbildschirm nur ein Symbol zeigt, aktiviere die Detailansicht und erlaube die Anzeige von Benachrichtigungsinhalten. Beachte, dass auch selbst vergebene Schichtnamen sichtbar sind. Arbeitgeber, Notizen und Verdienst werden nicht übertragen.
+
+**iPhone ab iOS 16.2** – Wenn Live-Aktivitäten erlaubt sind, erscheinen beim Einstempeln Schichtart, Startzeit und laufende Dauer auf dem Sperrbildschirm und auf unterstützten Geräten in der Dynamic Island. Auch selbst benannte Schichtarten sind dort sichtbar. Arbeitgeber, Notizen und Verdienst bleiben in der App.
+
+Beim Ausstempeln entfernt StempelTakt die Anzeige. [Apple begrenzt Live-Aktivitäten auf acht Stunden](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities). Bei längeren Schichten bleibt die Startzeit gespeichert. Öffne StempelTakt erneut, um die Anzeige bei Bedarf wieder zu starten.
+
 Öffne die App am Arbeitsende und tippe auf **Schicht beenden**. Die App verwendet den Zeitpunkt des Ausstempelns. Falls du später ausstempelst, kannst du die Endzeit im Schichteditor korrigieren. Über **Bearbeiten** oder durch Antippen eines Eintrags kannst du auch Notizen und Überstunden ergänzen.
 
-Der Kalender markiert Tage mit erfassten Schichten. Eine Nachtschicht von 22 bis 6 Uhr zählt zum Tag ihres Beginns. Das Entfernen oder Umbenennen einer eigenen Schichtart ändert keine früheren Einträge.
+## Kalender
+
+Die Pfeile wechseln weiterhin um einen Monat. Tippe auf den Monatsnamen und scrolle in den beiden Rädern direkt zu Monat und Jahr. Bestätige mit **OK**. Ist der ausgewählte Tag im Zielmonat nicht vorhanden, wird der letzte Tag des Monats gewählt. **Heute** bringt dich zum aktuellen Monat und öffnet den heutigen Tag.
+
+Hellblau markiert den heutigen Tag, Dunkelblau einen Tag mit gespeicherter Schicht. Hast du heute gearbeitet, ist der Kasten zur Hälfte dunkelblau und zur Hälfte hellblau. Der Rahmen zeigt deine Auswahl.
+
+Eine Nachtschicht von 22 bis 6 Uhr zählt zum Tag ihres Beginns. Das Entfernen oder Umbenennen einer eigenen Schichtart ändert keine früheren Einträge.
 
 ## Überstunden und Spracheingabe
 
@@ -61,6 +79,7 @@ Du kannst einen Befehl sprechen oder eintippen und vor dem Speichern prüfen.
 
 - „Heute von 8 bis 18 Uhr, davon zwei Stunden Überstunden.“
 - „Nachtschicht von 22 bis 6 Uhr, davon 90 Minuten Überstunden.“
+- «Oggi dalle 9 alle 17, di cui due ore di straordinario.»
 - “Today from 9 am to 5 pm, including two hours of overtime.”
 
 Bei zehn Stunden Arbeitszeit und zwei Überstunden weist der Bericht acht reguläre Stunden und zwei Überstunden aus. Bei 20 € pro Stunde ergibt das 200 € ohne Zuschlag. Überstunden werden weder doppelt berechnet noch automatisch mit einem Aufschlag versehen.
@@ -89,6 +108,8 @@ Der Stundensatz gilt jeweils für das gesamte Arbeitsprofil. Bei unterschiedlich
 
 Wähle einen Tag, eine Woche von Montag bis Sonntag, einen Monat, ein Jahr oder einen freien Zeitraum. Beide Grenztage zählen mit. Der PDF-Bericht enthält den optionalen Namen, den Zeitraum, Arbeitszeiten, Schichtarten, Stundensätze, Verdienste, Überstunden und Notizen.
 
+Vor dem Teilen zeigt ein Dialog den Zeitraum, die Anzahl der Schichten und gegebenenfalls das Unternehmen an. Er verwendet die Gerätesprache (Deutsch, Englisch oder Italienisch) und sonst die App-Sprache. Der Bericht selbst folgt der App-Sprache. Die anschließende Auswahl der Ziel-App steuert Android oder iOS.
+
 **Ein PDF je Unternehmen erstellen**
 
 1. Wähle in der Auswertung den Zeitraum und ein Unternehmen. Prüfe den Namen am Exportknopf.
@@ -102,6 +123,14 @@ Der Beispielbericht zeigt die Woche vom 14. bis 20. Dezember 2026 für das fikti
 [Beispielbericht als PDF öffnen](screenshots/beispielbericht.pdf)
 
 Bei unterschiedlichen Stundensätzen in derselben Währung wird jede Schicht einzeln berechnet. Die App weist unterschiedliche Währungen sowie Brutto-, Netto- und unmarkierte Beträge getrennt aus. Die Berechnungen dienen der Übersicht und ersetzen keine Lohnabrechnung.
+
+## Daten löschen
+
+**Ein Update behält die vorhandenen Einträge.** Der Widerruf der Einwilligung entfernt ebenfalls keine Schichten.
+
+Unter **Einstellungen → Alle Daten löschen** erscheint eine Warnung. Gib je nach App-Sprache exakt `LÖSCHEN`, `DELETE` oder `ELIMINA` ein und bestätige mit der Löschtaste. Bis dahin kannst du abbrechen.
+
+Das Löschen entfernt alle Schichten einschließlich einer laufenden Schicht, Notizen, Unternehmen, Stundensätze, Profil, Einstellungen und Einwilligungen aus der lokalen Datenbank. Die Einrichtung beginnt von vorn. Bereits außerhalb der App gespeicherte oder geteilte PDFs bleiben erhalten. Exportiere benötigte Berichte vor dem Löschen.
 
 ## Datenschutz
 
@@ -123,8 +152,8 @@ Die optionale Spracherkennung verwendet den Systemdienst von Android oder iOS. J
 **Prinzipien**
 
 - `lib/core` und `lib/l10n` sind **reines Dart** (keine Flutter-Imports) → schnell und isoliert testbar.
-- UI liest nur über Provider; schreibende Aktionen laufen über `SettingsActions` / `ShiftActions`.
-- Alle sichtbaren Texte stehen ausschließlich in `lib/l10n` (`AppStrings` mit `StringsDe`/`StringsEn`).
+- Die UI liest über Provider. Die Datenbank setzt beim Löschen alle Tabellen in einer gemeinsamen Transaktion zurück.
+- Alle sichtbaren Texte stehen ausschließlich in `lib/l10n` (`AppStrings` mit `StringsDe`/`StringsEn`/`StringsIt`).
   Fehlt ein Text in einer Sprache, **kompiliert die App nicht**.
 - Die App summiert Geldbeträge in der kleinsten Einheit der jeweiligen Währung.
 
@@ -135,7 +164,7 @@ flowchart LR
   A --> DB[(Drift / SQLite)]
   P --> DB
   UI --> CORE[core: Rundung, Parser, Kalender, Report]
-  UI --> L10N[l10n: AppStrings DE/EN]
+  UI --> L10N[l10n: AppStrings DE/EN/IT]
 ```
 
 ## Projektstruktur
@@ -144,7 +173,7 @@ flowchart LR
 lib/
 ├── main.dart · app.dart · app_theme.dart
 ├── core/            # reines Dart: Modelle, Rundung, Verdienst, Voice-Parser, Kalender, Report
-├── l10n/            # AppStrings + StringsDe + StringsEn (inkl. Rechtstexte & Tour)
+├── l10n/            # AppStrings + StringsDe + StringsEn + StringsIt (inkl. Rechtstexte & Tour)
 ├── data/            # Drift-Datenbank (Tabellen, Mapping)
 ├── state/           # Provider + Controller/Actions
 └── features/        # consent · shell · punch · shifts · calendar · analytics · voice · settings · legal · tour
@@ -178,12 +207,13 @@ flutter test integration_test -d <device-id>   # Plattformtest auf Android-Emula
 | --- | --- |
 | `test/core/time_calculator_test.dart` | Rundung, Verdienst, Zeitraum-Filter, Nachtschicht |
 | `test/core/company_test.dart` und `test/widget/company_filter_test.dart` | Unternehmensfilter, Spracheingabe und getrennte Berichte |
-| `test/core/voice_parser_test.dart` | Sprachbefehle DE/EN, Datum, Zeiten, Fehlerfälle |
+| `test/core/voice_parser_test.dart` | Sprachbefehle DE/EN/IT, Datum, Zeiten, Fehlerfälle |
 | `test/core/calendar_and_formatters_test.dart` | Monatsraster, Währung/Stunden DE/EN, Eingabe-Parsing |
 | `test/core/localization_test.dart` | Vollständigkeit & Unterschiedlichkeit DE/EN |
 | `test/core/report_builder_test.dart` und `profile_report_test.dart` | Berichte, Profile, Datenbank-Update und PDF-Erzeugung |
 | `test/core/history_overtime_test.dart` | Neustart mit aktiver Schicht, frühere Stundensätze, Währungen und Überstunden |
 | `test/data/app_database_test.dart` | Drift: Einstellungen, Schichten, Stempel-Transaktion |
+| `test/widget/update_safety_test.dart` | Datenerhalt, Löschschutz, Rollback, Kalender, italienische Spracheingabe und PDF-Dialog |
 | `test/widget/*` | Consent-Button, Sprachwechsel, Gate, Fokus-Anleitung |
 | `integration_test/app_test.dart` | Kompletter Ablauf auf Android/iOS |
 

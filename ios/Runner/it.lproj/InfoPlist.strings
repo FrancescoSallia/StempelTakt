@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "StempelTakt usa il microfono per registrare gli orari dei turni che detti.";
+"NSSpeechRecognitionUsageDescription" = "Il riconoscimento vocale trasforma le tue parole in un turno. I dati audio possono essere inviati ad Apple per l’elaborazione.";

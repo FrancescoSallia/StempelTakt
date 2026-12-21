@@ -1,8 +1,8 @@
 /// Zentrale Schnittstelle für ALLE sichtbaren Texte der App.
 ///
-/// Jede Sprache implementiert diese abstrakte Klasse ([StringsDe], [StringsEn]).
+/// Jede Sprache implementiert diese abstrakte Klasse ([StringsDe], [StringsEn], [StringsIt]).
 /// Fehlt in einer Sprache ein Text, kompiliert die App nicht – so ist die
-/// Zweisprachigkeit zu 100 % garantiert. Die Datei ist reines Dart (kein Flutter).
+/// Übersetzung zu 100 % garantiert. Die Datei ist reines Dart (kein Flutter).
 library;
 
 import '../core/models.dart';
@@ -11,16 +11,26 @@ import '../core/time_calculator.dart';
 import '../core/voice_parser.dart';
 import 'strings_de.dart';
 import 'strings_en.dart';
+import 'strings_it.dart';
 
 abstract class AppStrings {
   const AppStrings();
 
-  factory AppStrings.of(AppLanguage language) =>
-      language == AppLanguage.de ? const StringsDe() : const StringsEn();
+  factory AppStrings.of(AppLanguage language) => switch (language) {
+        AppLanguage.de => const StringsDe(),
+        AppLanguage.en => const StringsEn(),
+        AppLanguage.it => const StringsIt()
+      };
 
   AppLanguage get language;
 
   // ── Allgemein ─────────────────────────────────────────────────────────
+  String get eraseAll;
+  String get eraseWord;
+  String get eraseWarning;
+  String get erasePrompt;
+  String get pickMonth;
+  String get sharePdf;
   String get appName => 'StempelTakt';
   String companyExample(String name);
   String get companyLabel;
@@ -171,17 +181,26 @@ abstract class AppStrings {
   String get analyticsSummaryTitle;
 
   String rateTypeLabel(RateType type) => switch (type) {
-        RateType.neutral => language == AppLanguage.de ? 'Ohne Angabe' : 'Unspecified',
-        RateType.gross => language == AppLanguage.de ? 'Brutto' : 'Gross',
-        RateType.net => language == AppLanguage.de ? 'Netto' : 'Net',
+        RateType.neutral => switch (language) {
+            AppLanguage.de => 'Ohne Angabe',
+            AppLanguage.en => 'Unspecified',
+            AppLanguage.it => 'Non specificato'
+          },
+        RateType.gross => switch (language) {
+            AppLanguage.de => 'Brutto',
+            AppLanguage.en => 'Gross',
+            AppLanguage.it => 'Lordo'
+          },
+        RateType.net => language != AppLanguage.en ? 'Netto' : 'Net',
       };
 
   /// Der PDF-Kopf nennt den gewählten Zeitraum unabhängig davon, an welchen
   /// Tagen tatsächlich Schichten vorliegen.
   String reportPeriod(PeriodKind kind, DateTime anchor, DateTime start, DateTime end) {
     final bounds = periodBounds(kind, anchor, start, end);
-    String date(DateTime day) =>
-        language == AppLanguage.de ? toDateIso(day).split('-').reversed.join('.') : toDateIso(day);
+    String date(DateTime day) => language == AppLanguage.en
+        ? toDateIso(day)
+        : toDateIso(day).split('-').reversed.join(language == AppLanguage.it ? '/' : '.');
     final first = date(bounds.start), last = date(bounds.end);
     return first == last ? first : '$first - $last';
   }
