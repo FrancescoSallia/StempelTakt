@@ -9,20 +9,15 @@ enum LegalTab { privacy, agb, store }
 
 /// Zeigt Datenschutz, AGB und Store-Hinweise (Sprache = aktuelle App-Sprache).
 /// Wird sowohl auf dem Consent-Screen als auch in den Einstellungen genutzt.
-Future<void> showLegalSheet(
-  BuildContext context, {
-  LegalTab initialTab = LegalTab.privacy,
-}) {
+Future<void> showLegalSheet(BuildContext context, {LegalTab initialTab = LegalTab.privacy}) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
     useSafeArea: true,
     backgroundColor: Colors.white,
-    builder: (_) => FractionallySizedBox(
-      heightFactor: 0.92,
-      child: LegalSheet(initialTab: initialTab),
-    ),
+    builder: (_) =>
+        FractionallySizedBox(heightFactor: 0.92, child: LegalSheet(initialTab: initialTab)),
   );
 }
 
@@ -35,6 +30,32 @@ class LegalSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(stringsProvider);
 
+    // Die erste Zeile jedes übersetzten Abschnitts ist seine Überschrift.
+    // So bleiben die Texte auch für die Navigation mit Screenreadern gegliedert.
+    Widget section(String text) {
+      final split = text.indexOf('\n');
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (split > 0) ...[
+              Semantics(
+                header: true,
+                child: Text(
+                  text.substring(0, split),
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w700, color: AppColors.navy),
+                ),
+              ),
+              const SizedBox(height: 8),
+            ],
+            Text(text.substring(split + 1), style: const TextStyle(height: 1.5)),
+          ],
+        ),
+      );
+    }
+
     Widget document(String heading, List<String> paragraphs) => ListView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
       children: [
@@ -44,11 +65,7 @@ class LegalSheet extends ConsumerWidget {
               ?.copyWith(fontWeight: FontWeight.w800, color: AppColors.navy),
         ),
         const SizedBox(height: 12),
-        for (final p in paragraphs)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Text(p, style: const TextStyle(height: 1.5)),
-          ),
+        for (final p in paragraphs) section(p),
       ],
     );
 
@@ -70,14 +87,13 @@ class LegalSheet extends ConsumerWidget {
                         ?.copyWith(fontWeight: FontWeight.w700),
                   ),
                 ),
-                TextButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: Text(s.close),
-                ),
+                TextButton(onPressed: () => Navigator.pop(context), child: Text(s.close)),
               ],
             ),
           ),
           TabBar(
+            isScrollable: true,
+            tabAlignment: TabAlignment.start,
             labelColor: AppColors.navy,
             indicatorColor: AppColors.navy,
             tabs: [

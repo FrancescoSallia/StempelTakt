@@ -13,6 +13,10 @@ import 'strings_de.dart';
 import 'strings_en.dart';
 import 'strings_it.dart';
 
+/// Gemeinsame Kontaktdaten für alle Sprachen und alle drei Dokumente.
+/// Vor der Veröffentlichung nur hier Anschrift und E-Mail ergänzen.
+const legalContact = 'Francesco Sallia\n[ADDRESS]\n[EMAIL]';
+
 abstract class AppStrings {
   const AppStrings();
 

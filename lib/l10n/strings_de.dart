@@ -506,7 +506,8 @@ class StringsDe extends AppStrings {
   @override
   String get consentAgbItem => 'AGB akzeptiert';
   @override
-  String get consentPrivacyItem => 'Datenschutzerklärung akzeptiert';
+  String get consentPrivacyItem =>
+      'Datenschutzerklärung zur Kenntnis genommen';
   @override
   String get consentPermissionsItem => 'Berechtigungshinweise zur Kenntnis genommen';
   @override
@@ -540,15 +541,16 @@ class StringsDe extends AppStrings {
   String get consentTitle => 'Willkommen bei StempelTakt';
   @override
   String get consentIntro =>
-      'Bevor Sie starten, lesen und bestätigen Sie bitte die folgenden Punkte. Alle Daten bleiben ausschließlich auf Ihrem Gerät.';
+      'Bitte lesen Sie die folgenden Hinweise. Die Zeiterfassung funktioniert offline. Optionale Sprachdienste und selbst gewählte Exportziele können Daten übertragen.';
   @override
   String get consentAgbCheck =>
       'Ich akzeptiere die AGB inklusive des Hinweises, erfasste Zeiten und Berechnungen eigenverantwortlich zu prüfen.';
   @override
-  String get consentPrivacyCheck => 'Ich habe die Datenschutzerklärung gelesen und akzeptiere sie.';
+  String get consentPrivacyCheck =>
+      'Ich habe die Datenschutzerklärung zur Kenntnis genommen.';
   @override
   String get consentPermissionsCheck =>
-      'Ich habe die Berechtigungs- und Store-Hinweise zur Kenntnis genommen (Mikrofon und Dateifreigabe nur optional auf Anfrage).';
+      'Ich habe die Hinweise zu Berechtigungen und Stores gelesen. Gerätefreigaben erfolgen gesondert.';
   @override
   String get consentRead => 'Lesen';
   @override
@@ -569,32 +571,65 @@ class StringsDe extends AppStrings {
   String get privacyHeading => 'Datenschutzerklärung';
   @override
   List<String> get privacyParagraphs => const [
-        'Im Unternehmermodus speichern Sie Mitarbeiterprofile, Löhne, Zeiten, Pausen, Notizen und Korrekturen lokal. Informieren Sie das Team und beschränken Sie Zugriff und Aufbewahrung. Die optionale Gerätesperre nutzt die Systemauthentifizierung. Der Sperrbildschirm zeigt nur Teamzahlen und die Zeit seit dem frühesten laufenden Start.',
-        'Verantwortlich: [Name / Firma, Anschrift, E-Mail – bitte vor Veröffentlichung eintragen].',
-        'StempelTakt arbeitet offline-first. Alle Arbeitszeiten, Stempel-Ereignisse, Stundensätze, Rundungs- und Spracheinstellungen werden ausschließlich lokal auf Ihrem Gerät in einer SQLite-Datenbank (Drift) gespeichert.',
-        'StempelTakt synchronisiert Ihre Schichten nicht mit einem Server. Die App enthält keine Werbung, keine Tracker und keine Analyse-Dienste.',
-        'Mikrofon / Spracherkennung: Der Mikrofonzugriff wird nur nach Ihrer ausdrücklichen Freigabe und nur während einer aktiv gestarteten Aufnahme genutzt. Die Umwandlung von Sprache in Text erfolgt durch die Spracherkennung Ihres Betriebssystems (Android bzw. iOS); je nach Gerät und Einstellung kann diese Daten an den Betriebssystem-Anbieter übermitteln. Alternativ können Sie Befehle eintippen oder Schichten manuell erfassen.',
-        'Datei-Export: PDF-Berichte werden lokal auf Ihrem Gerät erzeugt. Sie werden nur auf Ihren Wunsch über den Teilen-Dialog des Betriebssystems weitergegeben.',
-        'Ihre Rechte: Sie können Einträge jederzeit bearbeiten und löschen. Durch Deinstallation der App werden alle lokal gespeicherten Daten entfernt. Ihre Zustimmung können Sie unter Einstellungen → Rechtliches widerrufen.',
+        'Anbieter und Datenschutzkontakt\n'
+        '$legalContact\n\n'
+        'Francesco Sallia ist für die Bearbeitung Ihrer Anfragen an den Anbieter verantwortlich. Die App übermittelt ihm keine Arbeitszeitdaten. Er kann Ihre lokale Datenbank weder einsehen noch aus der Ferne ändern oder löschen.',
+        'Was auf dem Gerät gespeichert wird\n'
+        'StempelTakt erfasst Arbeitszeiten, berechnet Zeit- und Lohnsummen und erstellt Berichte. Dafür speichert die App in einer lokalen SQLite-Datenbank die eingegebenen Namen, Arbeitgeber, Schichtarten, Start- und Endzeiten, Pausen, Überstunden, Notizen, Stundensätze, Währungen und Rundungsregeln. Hinzu kommen laufende Timer, Sprache, Einstellungen und der Zeitpunkt Ihrer Bestätigung.\n\n'
+        'Im Team können Personalnummer, Rolle, Eintrittsdatum, Farbe, Lohnhistorie und frühere Fassungen korrigierter Schichten hinzukommen. Ein Wechsel des Modus lässt beide Datenbereiche und laufende Timer bestehen. Die App trifft keine automatisierten Entscheidungen über Beschäftigung oder Vergütung.',
+        'Verantwortung im Betrieb\n'
+        'Bestimmt ein Betrieb, wofür und wie Beschäftigtendaten verarbeitet werden, ist er dafür verantwortlich. Beschäftigte wenden sich für Auskunft, Berichtigung und andere Rechte an ihren Betrieb. Dieser muss sie gesondert über seine Kontaktdaten, Zwecke, Rechtsgrundlagen, Datenquellen, Empfänger, Speicherfristen und Rechte informieren. Die Bestätigung in der App ersetzt diese Information und eine etwa nötige Einwilligung der Beschäftigten nicht.\n\n'
+        'Je nach Zweck kommen insbesondere die Erfüllung des Arbeitsvertrags oder gesetzlicher Pflichten nach Art. 6 Abs. 1 Buchst. b oder c DSGVO in Betracht. In Deutschland ist auch § 26 BDSG zu prüfen. Erfassen Sie nur erforderliche Angaben. Vermeiden Sie Diagnosen und andere sensible Angaben in Freitextfeldern.',
+        'Geräteschutz und Sperrbildschirm\n'
+        'Die App verwendet kein Benutzerkonto, keine eigene Cloud und keinen Geräteabgleich. Sie enthält keine Werbung und keine eingebauten Analyse- oder Trackingdienste. Die lokale Datenbank hat kein eigenes App-Passwort. Schützen Sie das Gerät und beschränken Sie den Zugriff. Die optionale Teamsperre nutzt die Systemauthentifizierung. Die App erhält das Ergebnis, keine Fingerabdrücke oder Gesichtsbilder.\n\n'
+        'Auf dem Sperrbildschirm können andere Personen im Privatmodus Schichtart, Beginn und Dauer sehen, auch selbst gewählte Bezeichnungen. Im Teammodus erscheinen die Anzahl der gerade arbeitenden und pausierenden Personen sowie die Zeit seit dem frühesten laufenden Start. Über die Systemeinstellungen können Sie die Sichtbarkeit einschränken.',
+        'Spracheingabe und externe Dienste\n'
+        'Wenn Sie die Spracheingabe starten, verarbeitet der Sprachdienst Ihres Geräts das Mikrofonsignal. Je nach System, Anbieter und Einstellungen können Audio und Text auch auf externen Servern verarbeitet werden. StempelTakt speichert keine Audiodatei. Prüfen Sie den erkannten Text vor dem Speichern. Sie können stattdessen tippen und den Mikrofonzugriff jederzeit im System entziehen.\n\n'
+        'PDFs entstehen lokal und können Namen, Zeiten, Löhne und Notizen enthalten. Auch reine Zeitnachweise können Notizen enthalten. Beim Export können temporäre Kopien entstehen. Sie bestimmen Ziel und Empfänger. Eine gewählte App oder ein Dateidienst kann Dateien online speichern. Für die Verarbeitung durch externe Dienste, mögliche Drittlandübermittlungen und Löschfristen gelten deren jeweilige Datenschutzinformationen.',
+        'Speicherung, Sicherungen und Löschung\n'
+        'Einträge bleiben bis zur Löschung auf dem Gerät. Eine automatische Löschfrist gibt es nicht. Archivierte Personen bleiben in Berichten. Beim Löschen einer Teamschicht werden ihre Pausen und früheren Fassungen entfernt. Das Löschen eines archivierten Profils entfernt auch dessen Schichten und Lohnhistorie. Betriebe müssen Aufbewahrungsfristen prüfen und nicht mehr benötigte Daten löschen.\n\n'
+        'In den Einstellungen können Sie Teamdaten im Unternehmermodus und sämtliche App-Daten im Privatmodus löschen. Bei eingerichtetem Betrieb ist dort auch eine rein private Löschung möglich. Der Widerruf der Bestätigung im Privatmodus lässt Schichten bestehen. Exportierte PDFs, verschlüsselte Teamsicherungen und weitergegebene Kopien müssen Sie separat löschen. Eine Wiederherstellung kann ältere Daten zurückbringen.',
+        'Kontakt und Ihre Rechte\n'
+        'Wenn Sie den Anbieter kontaktieren, verwendet er Ihre Kontaktdaten und Nachricht zur Bearbeitung. Für vertragliche oder vorvertragliche Anfragen gilt Art. 6 Abs. 1 Buchst. b DSGVO, sonst das berechtigte Interesse an der Beantwortung nach Buchst. f. Ohne Rückkontakt ist eine Antwort eventuell nicht möglich. Beim Versand per E-Mail verarbeiten die beteiligten E-Mail-Dienste die Adressen und die Nachricht zur Zustellung. Senden Sie keine echten Mitarbeiterdaten. Anfragen werden nach Abschluss gelöscht, soweit keine Aufbewahrungspflichten oder erforderliche Rechtsverteidigung entgegenstehen.\n\n'
+        'Je nach Voraussetzung haben Sie gegenüber dem jeweiligen Verantwortlichen Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit. Bei Verarbeitung aufgrund berechtigter Interessen können Sie aus Gründen Ihrer besonderen Situation widersprechen. Eine Einwilligung können Sie für die Zukunft widerrufen. Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere an Ihrem Wohnort oder Arbeitsplatz.',
       ];
   @override
   String get agbHeading => 'Allgemeine Nutzungsbedingungen (AGB)';
   @override
   List<String> get agbParagraphs => const [
-        'StempelTakt ist ein Werkzeug für Privatpersonen und Betriebe zur Dokumentation von Arbeitszeiten und zur unverbindlichen Vorabberechnung von Vergütungsansprüchen anhand selbst gewählter Rundungsregeln.',
-        'Die Berechnungen sind Hilfswerte. Maßgeblich sind Ihr Arbeitsvertrag, geltende Gesetze und Tarifverträge sowie die Abrechnung Ihres Arbeitgebers.',
-        'Haftungshinweis: Die App ersetzt keine steuerliche, arbeitsrechtliche oder lohnbuchhalterische Beratung. Nutzer sind selbst dafür verantwortlich, erfasste Zeiten und Exporte vor der Weitergabe auf Vollständigkeit und Richtigkeit zu prüfen.',
-        'Sichern Sie Teamdaten bei Bedarf verschlüsselt in einer lokalen Datei. Die Wiederherstellung erfordert das Passwort und einen leeren Betrieb. Private Daten und externe PDF-Dateien sind nicht enthalten.',
-        'Anbieter-Angaben und Haftungsbeschränkungen: [bitte vor Veröffentlichung anwaltlich prüfen und ergänzen].',
+        'Anbieter und Geltung\n'
+        '$legalContact\n\n'
+        'Diese Bedingungen gelten für die Nutzung von StempelTakt durch Privatpersonen und Betriebe. Wer die App für einen Betrieb einrichtet, muss dazu befugt sein. Für den Bezug der App über Apple oder Google gelten zusätzlich die jeweiligen Store- und Lizenzbedingungen. Zwingende gesetzliche Rechte bleiben unberührt.',
+        'Nutzung und Funktionsumfang\n'
+        'Sie dürfen die App im Rahmen der geltenden Lizenz für eigene und betriebliche Zeiterfassung verwenden. Rechte an der Software verbleiben beim jeweiligen Rechteinhaber. Für eingebundene Komponenten gelten deren Lizenzen. Sie dürfen Ihre eigenen Berichte im Rahmen Ihrer Berechtigung speichern und weitergeben.\n\n'
+        'StempelTakt arbeitet lokal auf einem Gerät. Der Unternehmermodus dient der zentralen Verwaltung durch berechtigte Personen. Mitarbeiterkonten, Fernzugriff und automatische Synchronisation sind nicht enthalten. Beim Moduswechsel laufen gestartete Schichten weiter. Start und Ende hängen von der Gerätezeit ab. Prüfen Sie die Uhr nach Zeitumstellungen und Reisen.',
+        'Zeitnachweise und Berechnungen\n'
+        'Prüfen Sie erfasste und diktierte Zeiten, Pausen, Zuordnungen, Rundungen und Exporte vor der Verwendung. Nachtschichten zählen zum Starttag. Überstunden sind Teil der Arbeitszeit. Die App berechnet daraus keinen automatischen Zuschlag. Sie rechnet Währungen nicht um und ermittelt keine Steuern oder Sozialabgaben.\n\n'
+        'Verdienste sind Schätzungen. Entscheidend sind die geltenden gesetzlichen, tariflichen und vertraglichen Regelungen. Die App ersetzt weder die Lohnabrechnung noch individuelle rechtliche oder steuerliche Beratung. Prüfen Sie für Ihren Betrieb, ob Sie zusätzliche Nachweise, Freigaben oder unveränderbare Aufzeichnungen benötigen.',
+        'Verantwortung für Teamdaten\n'
+        'Verarbeiten Sie Daten anderer Personen nur mit entsprechender Berechtigung und Rechtsgrundlage. Informieren Sie Beschäftigte, sichern Sie den Gerätezugang und geben Sie Berichte nur an berechtigte Empfänger weiter. Prüfen Sie vor dem Löschen die geltenden Aufbewahrungspflichten. Beim Löschen einer Teamschicht werden auch ihre Pausen und die Änderungshistorie entfernt.',
+        'Sicherung und Wiederherstellung\n'
+        'Sichern Sie benötigte Daten regelmäßig und vor einem Gerätewechsel oder einer Deinstallation. Gerätedefekt, Verlust oder Löschung können zum Datenverlust führen. Die verschlüsselte Teamsicherung enthält Betrieb, Profile, Lohnhistorie, Schichten, Pausen und Korrekturen. Private Schichten und externe PDFs sind nicht enthalten. Ein PDF dient als Nachweis und kann nicht als Sicherung eingelesen werden.\n\n'
+        'Verwenden Sie ein langes, einzigartiges Passwort und verwahren Sie es getrennt von der Datei. Der Anbieter kann es nicht zurücksetzen. Der Import ist nur in einen Betrieb ohne Mitarbeiter möglich. Er übernimmt die gesicherte Betriebskonfiguration. Die lokale Sperreinstellung bleibt erhalten. Prüfen Sie danach auch wiederhergestellte laufende Timer.',
+        'Mängel, Haftung und Nutzungsende\n'
+        'Für Mängel und Schäden gelten die gesetzlichen Bestimmungen. Die Hinweise zur Prüfung und Sicherung der Daten schränken gesetzliche Ansprüche nicht ein. Sie können die Nutzung jederzeit beenden. Sichern Sie zuvor benötigte Aufzeichnungen und löschen Sie unbenötigte Daten und externe Kopien getrennt.',
       ];
   @override
   String get storeHeading => 'App-Store- & Google-Play-Hinweise';
   @override
   List<String> get storeParagraphs => const [
-        'Berechtigungen werden zweckgebunden erklärt: Mikrofon (und Spracherkennung auf iOS) ausschließlich für die optionale Sprachsteuerung; Dateiauswahl für PDF und verschlüsselte Teamsicherungen auf Ihren Wunsch.',
-        'Wird eine Berechtigung verweigert, bleibt die Kernfunktion der manuellen Stempel- und Zeiterfassung vollständig nutzbar.',
-        'Sie behalten jederzeit die volle Datenhoheit: Einträge lassen sich einzeln bearbeiten, löschen oder lokal als PDF sichern.',
-        'Datenschutz-Angaben in den Stores: Es werden keine Daten an den Anbieter übermittelt und keine Daten mit Dritten geteilt.',
+        'StempelTakt für Android und iOS\n'
+        'Für die manuelle Zeiterfassung benötigen Sie weder ein StempelTakt-Konto noch eine Internetverbindung. Apple und Google verwalten den Download und die Updates über ihre Stores nach ihren eigenen Bedingungen. Die Bestätigung dieser Hinweise erteilt keine Geräteberechtigung.',
+        'Mikrofon und Spracherkennung\n'
+        'Für die optionale Spracheingabe im Privatmodus benötigt die App das Mikrofon und auf iOS die Freigabe zur Spracherkennung. Der Systemdienst kann eine Internetverbindung nutzen und Sprache an seinen Anbieter übertragen. Vermeiden Sie vertrauliche Angaben. Bei Ablehnung können Sie weiterhin manuell stempeln und Zeiten eintippen.',
+        'Benachrichtigungen und Live-Aktivitäten\n'
+        'Android kann für laufende Schichten um Erlaubnis für Benachrichtigungen bitten. Auf unterstützten iPhones nutzt StempelTakt Live-Aktivitäten. Die Anzeige kann bei gesperrtem Gerät sichtbar sein oder vom System beendet werden. Eine fehlende Anzeige beendet die gespeicherte Schicht nicht. Öffnen Sie zum Prüfen und Stoppen die App.',
+        'Gerätesperre und Berechtigungen\n'
+        'Wenn Sie den Teamschutz aktivieren, bestätigen Sie den Zugriff mit einer vom Gerät unterstützten Methode, etwa Gerätecode, Fingerabdruck oder Face ID. Ohne erfolgreiche Prüfung bleiben geschützte Teamdaten gesperrt. Prüfen und ändern Sie Berechtigungen in den Systemeinstellungen des Geräts.',
+        'PDFs und Sicherungsdateien\n'
+        'Wählen Sie für Berichte das Ziel im Teilen-Dialog und für Teamsicherungen den Speicherort in der Dateiauswahl. Für rein lokale Ablage wählen Sie einen Geräteordner ohne Cloud-Abgleich. Prüfen Sie vor der Weitergabe Namen, Notizen und Lohnangaben. Die Passwortverschlüsselung der Teamsicherung gilt nicht für PDFs.',
+        'Kontakt zu StempelTakt\n'
+        '$legalContact',
       ];
 
   // Tour

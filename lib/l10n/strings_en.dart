@@ -503,7 +503,8 @@ class StringsEn extends AppStrings {
   @override
   String get consentAgbItem => 'Terms accepted';
   @override
-  String get consentPrivacyItem => 'Privacy policy accepted';
+  String get consentPrivacyItem =>
+      'Privacy notice acknowledged';
   @override
   String get consentPermissionsItem => 'Permission notices acknowledged';
   @override
@@ -535,15 +536,16 @@ class StringsEn extends AppStrings {
   String get consentTitle => 'Welcome to StempelTakt';
   @override
   String get consentIntro =>
-      'Before you start, please read and confirm the following. All your data stays exclusively on your device.';
+      'Please read the notices below. Time tracking works offline. Optional speech services and export destinations you choose may transfer data.';
   @override
   String get consentAgbCheck =>
       'I accept the Terms of Use, including the note that I am responsible for checking recorded times and calculations.';
   @override
-  String get consentPrivacyCheck => 'I have read and accept the Privacy Policy.';
+  String get consentPrivacyCheck =>
+      'I have read the privacy notice.';
   @override
   String get consentPermissionsCheck =>
-      'I have taken note of the permission and store notices (microphone and file sharing are optional and only used on request).';
+      'I have read the permissions and store notices. Device permissions are granted separately.';
   @override
   String get consentRead => 'Read';
   @override
@@ -564,32 +566,65 @@ class StringsEn extends AppStrings {
   String get privacyHeading => 'Privacy Policy';
   @override
   List<String> get privacyParagraphs => const [
-        'Business mode stores employee profiles, wages, shifts, breaks, notes and corrections locally. Inform staff and restrict access and retention. Optional device authentication uses the operating system. The team lock screen shows counts and elapsed time since the earliest active start.',
-        'Controller: [name / company, address, e-mail – please fill in before publishing].',
-        'StempelTakt is offline-first. All working times, punch events, hourly rates, rounding and language settings are stored exclusively on your device in a local SQLite database (Drift).',
-        'StempelTakt does not sync shifts to a server. The app contains no ads, trackers or analytics.',
-        'Microphone / speech recognition: the microphone is only used after your explicit permission and only while a recording you started is running. Speech is converted to text by your operating system\'s speech recognition (Android or iOS); depending on your device and settings this may send data to the operating system vendor. Alternatively you can type commands or add shifts manually.',
-        'File export: PDF reports are generated locally on your device. They are only passed on via the operating system\'s share dialog when you ask for it.',
-        'Your rights: you can edit and delete entries at any time. Uninstalling the app removes all locally stored data. You can withdraw your consent under Settings → Legal & consent.',
+        'Provider and privacy contact\n'
+        '$legalContact\n\n'
+        'Francesco Sallia is the controller for enquiries you send to the provider. The app does not send him your time records. He cannot access, change or erase your local database remotely.',
+        'What the device stores\n'
+        'StempelTakt records working time, calculates hours and estimated pay, and creates reports. A local SQLite database stores the names, employers, shift types, start and end times, breaks, overtime, notes, rates, currencies and rounding rules you enter. It also stores active timers, language, preferences and the time you confirmed the notices.\n\n'
+        'Team records can also include employee IDs, roles, hire dates, colours, rate history and previous versions of edited shifts. Switching modes retains both sets of records and running timers. The app does not make automated employment or pay decisions.',
+        'Responsibility in the workplace\n'
+        'A business that determines why and how employee data is processed is the controller for that use. Employees should contact the business for access, corrections and other rights. The business must separately explain its contact details, purposes, legal bases, data sources, recipients, retention periods and employee rights. Acknowledging these notices does not replace that information or any required employee consent.\n\n'
+        'Depending on the purpose, processing may be necessary to perform an employment contract or comply with a legal obligation under Article 6(1)(b) or (c) GDPR. In Germany, also assess section 26 of the Federal Data Protection Act. Record only what is needed. Avoid diagnoses and other sensitive details in free text.',
+        'Device security and lock screen\n'
+        'The app has no user accounts, cloud service, device sync, advertising, built-in analytics or trackers. The local database has no separate app password. Secure your device and restrict access. The optional team lock uses system authentication. The app receives the outcome, not fingerprints or facial images.\n\n'
+        'Others may see the shift type, including custom labels, start time and duration on your personal lock screen. In business mode it shows counts of people working and on break and the time since the earliest active start. You can restrict visibility in device settings.',
+        'Voice input and external services\n'
+        'When you start voice input, your device’s speech service processes microphone audio. Depending on the system, provider and settings, audio and text may be processed on external servers. StempelTakt does not save an audio file. Check the recognised text before saving. You can type instead and revoke microphone access in system settings at any time.\n\n'
+        'PDFs are created locally and can contain names, times, pay and notes. Time-only reports can also include notes. Exporting may create temporary copies. You choose the destination and recipients. A selected app or file service may store files online. Consult each service’s privacy notice for its processing, possible transfers outside the EEA and retention periods.',
+        'Retention, backups and deletion\n'
+        'Records remain on the device until deleted. They do not expire automatically. Archived employees remain in reports. Deleting a team shift removes its breaks and earlier versions. Deleting an archived profile also removes its shifts and rate history. Businesses must check retention duties and erase data when it is no longer needed.\n\n'
+        'Settings let you erase team data in business mode and all app data in personal mode. If a business exists, you can also erase personal records separately. Withdrawing your acknowledgement in personal mode retains shifts. Delete exported PDFs, encrypted team backups and shared copies separately. Restoring a backup can bring back older records.',
+        'Contact and your rights\n'
+        'If you contact the provider, he uses your contact details and message to respond. Contractual and pre-contractual enquiries fall under Article 6(1)(b) GDPR. Other enquiries rely on the legitimate interest in responding under Article 6(1)(f). Without contact details a reply may be impossible. When you use email, the email services involved process the addresses and message for delivery. Do not send actual employee records. Enquiries are deleted once resolved unless retention is required by law or needed to defend legal claims.\n\n'
+        'Subject to applicable conditions, you can ask the relevant controller for access, correction, erasure, restriction and data portability. You may object to processing based on legitimate interests for reasons relating to your particular situation. You may withdraw consent for the future. You may lodge a complaint with a data protection authority, particularly where you live or work.',
       ];
   @override
   String get agbHeading => 'Terms of Use';
   @override
   List<String> get agbParagraphs => const [
-        'StempelTakt is a tool for individuals and businesses for documenting working hours and for a non-binding preliminary calculation of pay based on rounding rules you choose yourself.',
-        'Calculations are indicative values. Your employment contract, applicable laws and collective agreements, and your employer\'s payroll are authoritative.',
-        'Liability notice: the app does not replace tax, employment-law or payroll advice. Users are responsible for checking recorded times and exports for completeness and accuracy before passing them on.',
-        'You can save an encrypted team backup locally. Restoring requires the password and an empty business. Personal data from private mode and external PDFs are excluded.',
-        'Provider details and limitations of liability: [please have these reviewed by a lawyer and complete them before publishing].',
+        'Provider and scope\n'
+        '$legalContact\n\n'
+        'These terms apply to personal and business use of StempelTakt. Anyone setting up the app for a business must be authorised to do so. The relevant store and licence terms also apply when obtaining the app through Apple or Google. Mandatory statutory rights remain unaffected.',
+        'Use and features\n'
+        'You may use the app under the applicable licence to record personal and business working time. Rights to the software remain with their respective owners. Third-party components are subject to their own licences. You may save and share your reports within the limits of your authority.\n\n'
+        'StempelTakt works locally on one device. Authorised people manage the team centrally in business mode. There are no employee accounts, remote access or automatic sync. Active shifts continue across mode changes. Start and end depend on the device clock. Check the time after clock changes and travel.',
+        'Time records and calculations\n'
+        'Check entered and dictated times, breaks, assignments, rounding and exports before use. Overnight shifts count towards the start date. Overtime forms part of working time. The app does not automatically add an overtime premium, convert currencies or calculate taxes or social contributions.\n\n'
+        'Pay figures are estimates. Applicable laws, collective agreements and contracts determine actual entitlements. The app does not replace payroll or individual legal or tax advice. Check whether your business needs additional documentation, approvals or tamper-resistant records.',
+        'Responsibility for team records\n'
+        'Process other people’s data only with proper authority and a lawful basis. Inform employees, secure device access and share reports only with authorised recipients. Check retention duties before deleting data. Deleting a team shift also removes its breaks and edit history.',
+        'Backup and recovery\n'
+        'Back up important records regularly and before changing devices or uninstalling the app. Damage, loss or deletion can result in lost records. Encrypted team backups include business settings, profiles, rate history, shifts, breaks and corrections. Personal shifts and external PDFs are excluded. A PDF is a report and cannot be restored as a backup.\n\n'
+        'Use a long, unique password and keep it separate from the file. The provider cannot reset it. Restore is available only in a business with no employees. It imports the saved business configuration and retains the local lock setting. Check any restored active timers afterwards.',
+        'Defects, liability and ending use\n'
+        'Statutory rules govern defects and liability for damage. The guidance on checking and backing up data does not limit statutory claims. You can stop using the app at any time. First preserve any required records and separately delete unneeded data and external copies.',
       ];
   @override
   String get storeHeading => 'App Store & Google Play notices';
   @override
   List<String> get storeParagraphs => const [
-        'Permissions are explained for a specific purpose: microphone (and speech recognition on iOS) only for optional voice control; file access for PDFs and encrypted team backups on request.',
-        'If a permission is denied, the core function of manual punching and time tracking remains fully usable.',
-        'You keep full control of your data at all times: entries can be edited or deleted individually, or saved locally as a PDF.',
-        'Store privacy declarations: no data is transmitted to the provider and no data is shared with third parties.',
+        'StempelTakt for Android and iOS\n'
+        'Manual time tracking needs neither a StempelTakt account nor an internet connection. Apple and Google manage downloads and updates through their stores under their own terms. Acknowledging these notices does not grant device permissions.',
+        'Microphone and speech recognition\n'
+        'Optional dictation in personal mode requires microphone access and, on iOS, speech recognition permission. The system service may use the internet and send speech to its provider. Avoid confidential details. If you decline, you can still clock in and enter times manually.',
+        'Notifications and Live Activities\n'
+        'Android may request notification permission for active shifts. Supported iPhones use Live Activities. The display may be visible while locked or be dismissed by the system. If it disappears, the stored shift remains active. Open the app to check or stop it.',
+        'Device lock and permissions\n'
+        'If you enable the team lock, verify access using a supported method such as a device passcode, fingerprint or Face ID. Protected team records remain locked until verification succeeds. Review and change permissions in your device settings.',
+        'PDFs and backup files\n'
+        'Choose the destination for reports in the share sheet and the backup location in the file picker. To keep files local, select a device folder without cloud sync. Review names, notes and pay details before sharing. Team backup password encryption does not apply to PDFs.',
+        'Contact StempelTakt\n'
+        '$legalContact',
       ];
 
   // Tour

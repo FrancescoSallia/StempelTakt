@@ -177,6 +177,10 @@ Das vollständige Löschen entfernt beide Bereiche und alle Schichten einschlie�
 
 ## Datenschutz
 
+Die Datenschutzerklärung, Nutzungsbedingungen und Store-Hinweise sind vor der Einrichtung und in den Einstellungen beider Modi auf Deutsch, Englisch und Italienisch verfügbar. Die Bestätigung der Hinweise erteilt keine Geräteberechtigungen. Die Kontaktdaten aller Sprachfassungen stehen zentral in `legalContact` in `lib/l10n/app_strings.dart`.
+
+Bei der betrieblichen Nutzung informiert der Betrieb die Beschäftigten gesondert über die Verarbeitung ihrer Daten. Der App-Anbieter kann lokale Einträge weder einsehen noch aus der Ferne löschen. Archivieren erhält die Daten. Nach einer Löschung können zuvor erstellte Berichte und Sicherungsdateien weiterhin Kopien enthalten.
+
 Schichten und Einstellungen liegen in einer lokalen SQLite-Datenbank. Bei einer Deinstallation oder beim Löschen der App-Daten können sie verloren gehen. Sichere benötigte Berichte vorab. Das PDF wird lokal erzeugt. Prüfe vor dem Teilen besonders Namen und Notizen.
 
 Die optionale Spracherkennung verwendet den Systemdienst von Android oder iOS. Je nach Geräteeinstellung kann dieser Sprachdaten an den Anbieter übermitteln. Die manuelle Eingabe funktioniert ohne Mikrofonfreigabe. Die Zustimmung lässt sich in den Einstellungen widerrufen.

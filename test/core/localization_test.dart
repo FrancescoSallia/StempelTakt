@@ -23,23 +23,14 @@ void main() {
       expect(en.categoryLabel(c).isNotEmpty, isTrue);
     }
     for (final k in PeriodKind.values) {
-      expect(
-        de.periodKindLabel(k).isNotEmpty && en.periodKindLabel(k).isNotEmpty,
-        isTrue,
-      );
+      expect(de.periodKindLabel(k).isNotEmpty && en.periodKindLabel(k).isNotEmpty, isTrue);
     }
     for (final m in RoundingMode.values) {
       expect(de.roundingModeLabel(m) == en.roundingModeLabel(m), isFalse);
-      expect(
-        de.roundingModeDescription(m) == en.roundingModeDescription(m),
-        isFalse,
-      );
+      expect(de.roundingModeDescription(m) == en.roundingModeDescription(m), isFalse);
     }
     for (final s in ShiftSource.values) {
-      expect(
-        de.sourceLabel(s).isNotEmpty && en.sourceLabel(s).isNotEmpty,
-        isTrue,
-      );
+      expect(de.sourceLabel(s).isNotEmpty && en.sourceLabel(s).isNotEmpty, isTrue);
     }
   });
 
@@ -54,16 +45,18 @@ void main() {
   });
 
   test('Rechtstexte sind vollständig und gleich strukturiert', () {
-    expect(de.privacyParagraphs.length, equals(en.privacyParagraphs.length));
-    expect(de.agbParagraphs.length, equals(en.agbParagraphs.length));
-    expect(de.storeParagraphs.length, equals(en.storeParagraphs.length));
-    for (final s in both) {
-      for (final p in [
-        ...s.privacyParagraphs,
-        ...s.agbParagraphs,
-        ...s.storeParagraphs,
-      ]) {
-        expect(p.trim().isNotEmpty, isTrue);
+    for (final lang in AppLanguage.values) {
+      final s = AppStrings.of(lang);
+      expect(s.privacyParagraphs, hasLength(de.privacyParagraphs.length));
+      expect(s.agbParagraphs, hasLength(de.agbParagraphs.length));
+      expect(s.storeParagraphs, hasLength(de.storeParagraphs.length));
+      for (final document in [s.privacyParagraphs, s.agbParagraphs, s.storeParagraphs]) {
+        expect(document.join('\n'), contains(legalContact));
+        for (final section in document) {
+          final parts = section.split('\n');
+          expect(parts.first.trim(), isNotEmpty);
+          expect(parts.skip(1).join().trim(), isNotEmpty);
+        }
       }
     }
   });
@@ -97,23 +90,17 @@ void main() {
   test('Zeitraum-Beschriftung', () {
     final a = DateTime(2026, 5, 1);
     final b = DateTime(2026, 5, 12);
-    expect(
-      de.periodLabel(PeriodKind.range, b, b, a),
-      equals('Fr, 01.05.2026 bis Di, 12.05.2026'),
-    );
+    expect(de.periodLabel(PeriodKind.range, b, b, a), equals('Fr, 01.05.2026 bis Di, 12.05.2026'));
     expect(en.periodLabel(PeriodKind.year, a, a, a), equals('2026'));
   });
 
-  test(
-    'Sprachsteuerungs-Fehlermeldungen sind in beiden Sprachen vorhanden',
-    () {
-      for (final e in VoiceParseError.values) {
-        expect(de.voiceError(e).isNotEmpty, isTrue);
-        expect(en.voiceError(e).isNotEmpty, isTrue);
-        expect(de.voiceError(e) == en.voiceError(e), isFalse);
-      }
-    },
-  );
+  test('Sprachsteuerungs-Fehlermeldungen sind in beiden Sprachen vorhanden', () {
+    for (final e in VoiceParseError.values) {
+      expect(de.voiceError(e).isNotEmpty, isTrue);
+      expect(en.voiceError(e).isNotEmpty, isTrue);
+      expect(de.voiceError(e) == en.voiceError(e), isFalse);
+    }
+  });
 
   test('Rundungs-Erklärung wird lokalisiert', () {
     const calc = ShiftCalculation(

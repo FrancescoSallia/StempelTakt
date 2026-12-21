@@ -5,6 +5,7 @@ import '../../data/app_database.dart';
 import '../../core/models.dart';
 import '../../data/team_store.dart';
 import '../../state/providers.dart';
+import '../legal/legal_sheet.dart';
 import '../settings/erase_data.dart';
 import '../settings/language_selector.dart';
 import 'team_backup.dart';
@@ -129,6 +130,11 @@ class _TeamShellState extends ConsumerState<TeamShell> {
               '4. Unter Einstellungen kannst du dein Team lokal sichern. Gib das Passwort zweimal ein. Mit dem Augensymbol prüfst du deine Eingabe.',
               '4. Back up your team locally in Settings. Enter the password twice. Tap the eye to check what you typed.',
               '4. Salva il backup locale del team nelle impostazioni. Inserisci due volte la password. Tocca l’occhio per verificarla.',
+            ),
+            s.tr(
+              'Die Rechtstexte findest du jederzeit in den Einstellungen.',
+              'You can read the legal notices in Settings at any time.',
+              'Puoi consultare le note legali in qualsiasi momento nelle impostazioni.',
             ),
             s.responsibility,
           ].join('\n\n'),
@@ -376,6 +382,12 @@ class _TeamShellState extends ConsumerState<TeamShell> {
           onTap: () => showTeamForm(context, FormKind.business),
         ),
         ListTile(leading: const Icon(Icons.help_outline), title: Text(s.replayTour), onTap: guide),
+        ListTile(
+          key: const Key('team-legal'),
+          leading: const Icon(Icons.policy_outlined),
+          title: Text(s.viewLegal),
+          onTap: () => showLegalSheet(context),
+        ),
         ListTile(
           leading: const Icon(Icons.lock_outline),
           title: Text(
