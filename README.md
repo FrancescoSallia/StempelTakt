@@ -142,7 +142,7 @@ Die optionale Spracherkennung verwendet den Systemdienst von Android oder iOS. J
 
 | Schicht | Technologie |
 | --- | --- |
-| UI | Flutter (Material 3), Farbschema Weiß & Dunkelblau |
+| UI | Flutter mit `material_ui` (Material 3) und `cupertino_ui` (Kalenderauswahl), Weiß und Dunkelblau |
 | State | [Riverpod](https://riverpod.dev) (`StreamProvider`, `Notifier`) |
 | Persistenz | [Drift](https://drift.simonbinder.eu) auf SQLite |
 | PDF | `pdf` + `printing` |
@@ -185,7 +185,7 @@ test/ · integration_test/
 
 ## Setup
 
-Benötigt werden Flutter und das passende Android- oder iOS-Entwicklungswerkzeug. Die Plattformordner sind im Projekt vorhanden. Führe die Befehle im Projektverzeichnis aus.
+Die Oberfläche verwendet die eigenständigen Flutter-Pakete `material_ui` und `cupertino_ui`. Für die aktuell aufgelösten Abhängigkeiten wurde Flutter 3.50.3 mit Dart 3.14.3 verwendet. Dazu benötigst du das Android SDK oder Xcode für iOS. Die Plattformordner sind im Projekt vorhanden. Führe die Befehle im Projektverzeichnis aus.
 
 ```bash
 flutter pub get
