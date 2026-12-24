@@ -75,7 +75,7 @@ ReportData buildReport({
           formatCurrency(calc.earnings, lang, shift.pay.currency),
           s.payLabel(shift.pay),
           formatMinutesAsClock(shift.recordedOvertime),
-          shift.note.trim(),
+          [if(shift.breakSeconds>0) '${s.pause} · ${formatElapsed(Duration(seconds:shift.breakSeconds))}',if(shift.note.trim().isNotEmpty)shift.note.trim()].join('\n'),
         ];
       }(),
   ];

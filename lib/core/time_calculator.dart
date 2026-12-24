@@ -89,7 +89,7 @@ ShiftCalculation calculateShift(
 /// Alle Ansichten greifen für bestehende Schichten auf dieselben
 /// gespeicherten Konditionen zurück. Die Rundungsregel bleibt einstellbar.
 ShiftCalculation calculateEntry(ShiftEntry shift, RoundingSettings rounding) =>
-    calculateShift(shift.start, shift.end, shift.pay.rate, rounding, currency: shift.pay.currency);
+    calculateShift(shift.start, shift.end.subtract(Duration(seconds:shift.breakSeconds)), shift.pay.rate, rounding, currency: shift.pay.currency);
 
 /// Arbeitszeit und Überstunden sind über alle Schichten vergleichbar.
 /// Geldbeträge dagegen nur je Währung und Brutto-/Netto-Kennzeichnung addieren.

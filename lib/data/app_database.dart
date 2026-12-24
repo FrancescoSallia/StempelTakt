@@ -25,6 +25,7 @@ class ShiftRows extends Table {
   DateTimeColumn get startAt => dateTime()();
   DateTimeColumn get endAt => dateTime()();
   TextColumn get category => text()();
+  IntColumn get breakSeconds => integer().withDefault(const Constant(0))();
   TextColumn get payJson => text().withDefault(const Constant('{}'))();
   TextColumn get company => text().withDefault(const Constant(''))();
   TextColumn get note => text().withDefault(const Constant(''))();
@@ -37,9 +38,11 @@ class ShiftRows extends Table {
 }
 
 class ActivePunchRows extends Table {
+  DateTimeColumn get pausedAt => dateTime().nullable()();
   IntColumn get id => integer().withDefault(const Constant(1))();
   DateTimeColumn get startedAt => dateTime()();
   TextColumn get category => text()();
+  IntColumn get breakSeconds => integer().withDefault(const Constant(0))();
   TextColumn get payJson => text().withDefault(const Constant('{}'))();
   TextColumn get company => text().withDefault(const Constant(''))();
   TextColumn get note => text().withDefault(const Constant(''))();
@@ -92,7 +95,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.inMemory() : super(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   Future<void> _teamIndexes() async {
     await customStatement(
@@ -129,6 +132,12 @@ class AppDatabase extends _$AppDatabase {
     onUpgrade: (m, from, to) async {
       // Vorhandene Schichten und Einstellungen bleiben beim Update erhalten.
       await transaction(() async {
+        // Bestehende Schichten und laufende Timer beginnen ohne Pausenabzug.
+        if (from < 6) {
+          await m.addColumn(shiftRows, shiftRows.breakSeconds);
+          await m.addColumn(activePunchRows, activePunchRows.breakSeconds);
+          await m.addColumn(activePunchRows, activePunchRows.pausedAt);
+        }
         if (from < 5) {
           for (final table in <TableInfo>[
             businessRows,
@@ -200,6 +209,8 @@ class AppDatabase extends _$AppDatabase {
         ? null
         : ActivePunch(
             startedAt: row.startedAt,
+            pausedAt: row.pausedAt,
+            breakSeconds: row.breakSeconds,
             pay: _decodePay(row.payJson),
             category: ShiftCategory.fromStorage(row.category),
             company: row.company,
@@ -213,6 +224,8 @@ class AppDatabase extends _$AppDatabase {
     ActivePunchRowsCompanion(
       id: const Value(1),
       startedAt: Value(p.startedAt),
+      pausedAt: Value(p.pausedAt),
+      breakSeconds: Value(p.breakSeconds),
       payJson: Value(_encodePay(p.pay)),
       category: Value(p.category.name),
       company: Value(p.company),
@@ -220,13 +233,31 @@ class AppDatabase extends _$AppDatabase {
     ),
   );
 
+  /// Alte Ansichten dürfen einen neueren Pausenstand weder überschreiben
+  /// noch mit einem veralteten Abzug ausstempeln.
+  Expression<bool> _samePunch(ActivePunch p) =>
+      activePunchRows.startedAt.equals(p.startedAt) &
+      activePunchRows.breakSeconds.equals(p.breakSeconds) &
+      (p.pausedAt == null
+          ? activePunchRows.pausedAt.isNull()
+          : activePunchRows.pausedAt.equals(p.pausedAt!));
+
+  Future<void> toggleBreak(ActivePunch p, DateTime now) async {
+    if (now.isBefore(p.pausedAt ?? p.timerStart)) throw StateError('Gerätezeit prüfen');
+    final count = await (update(activePunchRows)..where((_) => _samePunch(p))).write(
+      ActivePunchRowsCompanion(
+        pausedAt: Value(p.pausedAt == null ? now : null),
+        breakSeconds: Value(p.breaksAt(now)),
+      ),
+    );
+    if (count != 1) throw StateError('Die Stempelung hat sich geändert');
+  }
+
   /// Speichert die fertige Schicht und beendet die laufende Sitzung atomar.
-  Future<void> finishPunch(ShiftEntry shift) => transaction(() async {
+  Future<void> finishPunch(ShiftEntry shift, ActivePunch active) => transaction(() async {
     // Schlägt einer der beiden Schritte fehl, bleibt die Sitzung erhalten und
     // es entsteht keine teilweise gespeicherte Buchung.
-    final removed = await (delete(
-      activePunchRows,
-    )..where((row) => row.startedAt.equals(shift.start))).go();
+    final removed = await (delete(activePunchRows)..where((_) => _samePunch(active))).go();
     if (removed != 1) throw StateError('Keine passende laufende Sitzung');
     await insertShift(shift);
   });
@@ -287,6 +318,7 @@ class AppDatabase extends _$AppDatabase {
     pay: _decodePay(r.payJson),
     overtimeMinutes: r.overtimeMinutes,
     start: r.startAt,
+    breakSeconds: r.breakSeconds,
     end: r.endAt,
     category: ShiftCategory.fromStorage(r.category),
     source: ShiftSource.values.firstWhere(
@@ -299,12 +331,14 @@ class AppDatabase extends _$AppDatabase {
   );
 
   ShiftRowsCompanion _toCompanion(ShiftEntry s) {
-    final minutes = (s.end.difference(s.start).inSeconds / 60).round();
+    if (s.breakSeconds < 0 || s.worked.isNegative) throw ArgumentError('Unzulässige Pausendauer');
+    final minutes = (s.worked.inSeconds / 60).round();
     if (s.recordedOvertime < 0 || s.recordedOvertime > minutes) {
       throw ArgumentError('Überstunden außerhalb der Schichtdauer');
     }
     return ShiftRowsCompanion(
       payJson: Value(_encodePay(s.pay)),
+      breakSeconds: Value(s.breakSeconds),
       overtimeMinutes: Value(s.overtimeMinutes),
       id: Value(s.id),
       startAt: Value(s.start),

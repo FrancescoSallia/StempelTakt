@@ -100,6 +100,13 @@ void main() {
       ]) {
         await old.customStatement('DROP TABLE $table');
       }
+      for (final sql in [
+        'ALTER TABLE shift_rows DROP COLUMN break_seconds',
+        'ALTER TABLE active_punch_rows DROP COLUMN break_seconds',
+        'ALTER TABLE active_punch_rows DROP COLUMN paused_at',
+      ]) {
+        await old.customStatement(sql);
+      }
       await old.customStatement('PRAGMA user_version = 2');
       await old.close();
 

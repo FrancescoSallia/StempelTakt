@@ -164,6 +164,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   const Divider(height: 28),
                   Text(s.roundingSection, style: const TextStyle(fontWeight: FontWeight.w700)),
                   const SizedBox(height: 8),
+                  Text(s.roundingHelpText),
                   for (final mode in RoundingMode.values)
                     ListTile(
                       key: Key('rounding-${mode.name}'),

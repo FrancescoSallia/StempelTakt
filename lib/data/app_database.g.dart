@@ -49,6 +49,18 @@ class $ShiftRowsTable extends ShiftRows
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _breakSecondsMeta = const VerificationMeta(
+    'breakSeconds',
+  );
+  @override
+  late final GeneratedColumn<int> breakSeconds = GeneratedColumn<int>(
+    'break_seconds',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   static const VerificationMeta _payJsonMeta = const VerificationMeta(
     'payJson',
   );
@@ -121,6 +133,7 @@ class $ShiftRowsTable extends ShiftRows
     startAt,
     endAt,
     category,
+    breakSeconds,
     payJson,
     company,
     note,
@@ -168,6 +181,15 @@ class $ShiftRowsTable extends ShiftRows
       );
     } else if (isInserting) {
       context.missing(_categoryMeta);
+    }
+    if (data.containsKey('break_seconds')) {
+      context.handle(
+        _breakSecondsMeta,
+        breakSeconds.isAcceptableOrUnknown(
+          data['break_seconds']!,
+          _breakSecondsMeta,
+        ),
+      );
     }
     if (data.containsKey('pay_json')) {
       context.handle(
@@ -237,6 +259,10 @@ class $ShiftRowsTable extends ShiftRows
         DriftSqlType.string,
         data['${effectivePrefix}category'],
       )!,
+      breakSeconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}break_seconds'],
+      )!,
       payJson: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}pay_json'],
@@ -275,6 +301,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
   final DateTime startAt;
   final DateTime endAt;
   final String category;
+  final int breakSeconds;
   final String payJson;
   final String company;
   final String note;
@@ -286,6 +313,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
     required this.startAt,
     required this.endAt,
     required this.category,
+    required this.breakSeconds,
     required this.payJson,
     required this.company,
     required this.note,
@@ -300,6 +328,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
     map['start_at'] = Variable<DateTime>(startAt);
     map['end_at'] = Variable<DateTime>(endAt);
     map['category'] = Variable<String>(category);
+    map['break_seconds'] = Variable<int>(breakSeconds);
     map['pay_json'] = Variable<String>(payJson);
     map['company'] = Variable<String>(company);
     map['note'] = Variable<String>(note);
@@ -315,6 +344,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
       startAt: Value(startAt),
       endAt: Value(endAt),
       category: Value(category),
+      breakSeconds: Value(breakSeconds),
       payJson: Value(payJson),
       company: Value(company),
       note: Value(note),
@@ -334,6 +364,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
       startAt: serializer.fromJson<DateTime>(json['startAt']),
       endAt: serializer.fromJson<DateTime>(json['endAt']),
       category: serializer.fromJson<String>(json['category']),
+      breakSeconds: serializer.fromJson<int>(json['breakSeconds']),
       payJson: serializer.fromJson<String>(json['payJson']),
       company: serializer.fromJson<String>(json['company']),
       note: serializer.fromJson<String>(json['note']),
@@ -350,6 +381,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
       'startAt': serializer.toJson<DateTime>(startAt),
       'endAt': serializer.toJson<DateTime>(endAt),
       'category': serializer.toJson<String>(category),
+      'breakSeconds': serializer.toJson<int>(breakSeconds),
       'payJson': serializer.toJson<String>(payJson),
       'company': serializer.toJson<String>(company),
       'note': serializer.toJson<String>(note),
@@ -364,6 +396,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
     DateTime? startAt,
     DateTime? endAt,
     String? category,
+    int? breakSeconds,
     String? payJson,
     String? company,
     String? note,
@@ -375,6 +408,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
     startAt: startAt ?? this.startAt,
     endAt: endAt ?? this.endAt,
     category: category ?? this.category,
+    breakSeconds: breakSeconds ?? this.breakSeconds,
     payJson: payJson ?? this.payJson,
     company: company ?? this.company,
     note: note ?? this.note,
@@ -388,6 +422,9 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
       startAt: data.startAt.present ? data.startAt.value : this.startAt,
       endAt: data.endAt.present ? data.endAt.value : this.endAt,
       category: data.category.present ? data.category.value : this.category,
+      breakSeconds: data.breakSeconds.present
+          ? data.breakSeconds.value
+          : this.breakSeconds,
       payJson: data.payJson.present ? data.payJson.value : this.payJson,
       company: data.company.present ? data.company.value : this.company,
       note: data.note.present ? data.note.value : this.note,
@@ -406,6 +443,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
           ..write('startAt: $startAt, ')
           ..write('endAt: $endAt, ')
           ..write('category: $category, ')
+          ..write('breakSeconds: $breakSeconds, ')
           ..write('payJson: $payJson, ')
           ..write('company: $company, ')
           ..write('note: $note, ')
@@ -422,6 +460,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
     startAt,
     endAt,
     category,
+    breakSeconds,
     payJson,
     company,
     note,
@@ -437,6 +476,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
           other.startAt == this.startAt &&
           other.endAt == this.endAt &&
           other.category == this.category &&
+          other.breakSeconds == this.breakSeconds &&
           other.payJson == this.payJson &&
           other.company == this.company &&
           other.note == this.note &&
@@ -450,6 +490,7 @@ class ShiftRowsCompanion extends UpdateCompanion<ShiftRow> {
   final Value<DateTime> startAt;
   final Value<DateTime> endAt;
   final Value<String> category;
+  final Value<int> breakSeconds;
   final Value<String> payJson;
   final Value<String> company;
   final Value<String> note;
@@ -462,6 +503,7 @@ class ShiftRowsCompanion extends UpdateCompanion<ShiftRow> {
     this.startAt = const Value.absent(),
     this.endAt = const Value.absent(),
     this.category = const Value.absent(),
+    this.breakSeconds = const Value.absent(),
     this.payJson = const Value.absent(),
     this.company = const Value.absent(),
     this.note = const Value.absent(),
@@ -475,6 +517,7 @@ class ShiftRowsCompanion extends UpdateCompanion<ShiftRow> {
     required DateTime startAt,
     required DateTime endAt,
     required String category,
+    this.breakSeconds = const Value.absent(),
     this.payJson = const Value.absent(),
     this.company = const Value.absent(),
     this.note = const Value.absent(),
@@ -493,6 +536,7 @@ class ShiftRowsCompanion extends UpdateCompanion<ShiftRow> {
     Expression<DateTime>? startAt,
     Expression<DateTime>? endAt,
     Expression<String>? category,
+    Expression<int>? breakSeconds,
     Expression<String>? payJson,
     Expression<String>? company,
     Expression<String>? note,
@@ -506,6 +550,7 @@ class ShiftRowsCompanion extends UpdateCompanion<ShiftRow> {
       if (startAt != null) 'start_at': startAt,
       if (endAt != null) 'end_at': endAt,
       if (category != null) 'category': category,
+      if (breakSeconds != null) 'break_seconds': breakSeconds,
       if (payJson != null) 'pay_json': payJson,
       if (company != null) 'company': company,
       if (note != null) 'note': note,
@@ -521,6 +566,7 @@ class ShiftRowsCompanion extends UpdateCompanion<ShiftRow> {
     Value<DateTime>? startAt,
     Value<DateTime>? endAt,
     Value<String>? category,
+    Value<int>? breakSeconds,
     Value<String>? payJson,
     Value<String>? company,
     Value<String>? note,
@@ -534,6 +580,7 @@ class ShiftRowsCompanion extends UpdateCompanion<ShiftRow> {
       startAt: startAt ?? this.startAt,
       endAt: endAt ?? this.endAt,
       category: category ?? this.category,
+      breakSeconds: breakSeconds ?? this.breakSeconds,
       payJson: payJson ?? this.payJson,
       company: company ?? this.company,
       note: note ?? this.note,
@@ -558,6 +605,9 @@ class ShiftRowsCompanion extends UpdateCompanion<ShiftRow> {
     }
     if (category.present) {
       map['category'] = Variable<String>(category.value);
+    }
+    if (breakSeconds.present) {
+      map['break_seconds'] = Variable<int>(breakSeconds.value);
     }
     if (payJson.present) {
       map['pay_json'] = Variable<String>(payJson.value);
@@ -590,6 +640,7 @@ class ShiftRowsCompanion extends UpdateCompanion<ShiftRow> {
           ..write('startAt: $startAt, ')
           ..write('endAt: $endAt, ')
           ..write('category: $category, ')
+          ..write('breakSeconds: $breakSeconds, ')
           ..write('payJson: $payJson, ')
           ..write('company: $company, ')
           ..write('note: $note, ')
@@ -608,6 +659,17 @@ class $ActivePunchRowsTable extends ActivePunchRows
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $ActivePunchRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _pausedAtMeta = const VerificationMeta(
+    'pausedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> pausedAt = GeneratedColumn<DateTime>(
+    'paused_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -639,6 +701,18 @@ class $ActivePunchRowsTable extends ActivePunchRows
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
+  );
+  static const VerificationMeta _breakSecondsMeta = const VerificationMeta(
+    'breakSeconds',
+  );
+  @override
+  late final GeneratedColumn<int> breakSeconds = GeneratedColumn<int>(
+    'break_seconds',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
   );
   static const VerificationMeta _payJsonMeta = const VerificationMeta(
     'payJson',
@@ -676,9 +750,11 @@ class $ActivePunchRowsTable extends ActivePunchRows
   );
   @override
   List<GeneratedColumn> get $columns => [
+    pausedAt,
     id,
     startedAt,
     category,
+    breakSeconds,
     payJson,
     company,
     note,
@@ -695,6 +771,12 @@ class $ActivePunchRowsTable extends ActivePunchRows
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('paused_at')) {
+      context.handle(
+        _pausedAtMeta,
+        pausedAt.isAcceptableOrUnknown(data['paused_at']!, _pausedAtMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
@@ -713,6 +795,15 @@ class $ActivePunchRowsTable extends ActivePunchRows
       );
     } else if (isInserting) {
       context.missing(_categoryMeta);
+    }
+    if (data.containsKey('break_seconds')) {
+      context.handle(
+        _breakSecondsMeta,
+        breakSeconds.isAcceptableOrUnknown(
+          data['break_seconds']!,
+          _breakSecondsMeta,
+        ),
+      );
     }
     if (data.containsKey('pay_json')) {
       context.handle(
@@ -741,6 +832,10 @@ class $ActivePunchRowsTable extends ActivePunchRows
   ActivePunchRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return ActivePunchRow(
+      pausedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}paused_at'],
+      ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}id'],
@@ -752,6 +847,10 @@ class $ActivePunchRowsTable extends ActivePunchRows
       category: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}category'],
+      )!,
+      breakSeconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}break_seconds'],
       )!,
       payJson: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
@@ -775,16 +874,20 @@ class $ActivePunchRowsTable extends ActivePunchRows
 }
 
 class ActivePunchRow extends DataClass implements Insertable<ActivePunchRow> {
+  final DateTime? pausedAt;
   final int id;
   final DateTime startedAt;
   final String category;
+  final int breakSeconds;
   final String payJson;
   final String company;
   final String note;
   const ActivePunchRow({
+    this.pausedAt,
     required this.id,
     required this.startedAt,
     required this.category,
+    required this.breakSeconds,
     required this.payJson,
     required this.company,
     required this.note,
@@ -792,9 +895,13 @@ class ActivePunchRow extends DataClass implements Insertable<ActivePunchRow> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (!nullToAbsent || pausedAt != null) {
+      map['paused_at'] = Variable<DateTime>(pausedAt);
+    }
     map['id'] = Variable<int>(id);
     map['started_at'] = Variable<DateTime>(startedAt);
     map['category'] = Variable<String>(category);
+    map['break_seconds'] = Variable<int>(breakSeconds);
     map['pay_json'] = Variable<String>(payJson);
     map['company'] = Variable<String>(company);
     map['note'] = Variable<String>(note);
@@ -803,9 +910,13 @@ class ActivePunchRow extends DataClass implements Insertable<ActivePunchRow> {
 
   ActivePunchRowsCompanion toCompanion(bool nullToAbsent) {
     return ActivePunchRowsCompanion(
+      pausedAt: pausedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pausedAt),
       id: Value(id),
       startedAt: Value(startedAt),
       category: Value(category),
+      breakSeconds: Value(breakSeconds),
       payJson: Value(payJson),
       company: Value(company),
       note: Value(note),
@@ -818,9 +929,11 @@ class ActivePunchRow extends DataClass implements Insertable<ActivePunchRow> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return ActivePunchRow(
+      pausedAt: serializer.fromJson<DateTime?>(json['pausedAt']),
       id: serializer.fromJson<int>(json['id']),
       startedAt: serializer.fromJson<DateTime>(json['startedAt']),
       category: serializer.fromJson<String>(json['category']),
+      breakSeconds: serializer.fromJson<int>(json['breakSeconds']),
       payJson: serializer.fromJson<String>(json['payJson']),
       company: serializer.fromJson<String>(json['company']),
       note: serializer.fromJson<String>(json['note']),
@@ -830,9 +943,11 @@ class ActivePunchRow extends DataClass implements Insertable<ActivePunchRow> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'pausedAt': serializer.toJson<DateTime?>(pausedAt),
       'id': serializer.toJson<int>(id),
       'startedAt': serializer.toJson<DateTime>(startedAt),
       'category': serializer.toJson<String>(category),
+      'breakSeconds': serializer.toJson<int>(breakSeconds),
       'payJson': serializer.toJson<String>(payJson),
       'company': serializer.toJson<String>(company),
       'note': serializer.toJson<String>(note),
@@ -840,25 +955,33 @@ class ActivePunchRow extends DataClass implements Insertable<ActivePunchRow> {
   }
 
   ActivePunchRow copyWith({
+    Value<DateTime?> pausedAt = const Value.absent(),
     int? id,
     DateTime? startedAt,
     String? category,
+    int? breakSeconds,
     String? payJson,
     String? company,
     String? note,
   }) => ActivePunchRow(
+    pausedAt: pausedAt.present ? pausedAt.value : this.pausedAt,
     id: id ?? this.id,
     startedAt: startedAt ?? this.startedAt,
     category: category ?? this.category,
+    breakSeconds: breakSeconds ?? this.breakSeconds,
     payJson: payJson ?? this.payJson,
     company: company ?? this.company,
     note: note ?? this.note,
   );
   ActivePunchRow copyWithCompanion(ActivePunchRowsCompanion data) {
     return ActivePunchRow(
+      pausedAt: data.pausedAt.present ? data.pausedAt.value : this.pausedAt,
       id: data.id.present ? data.id.value : this.id,
       startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
       category: data.category.present ? data.category.value : this.category,
+      breakSeconds: data.breakSeconds.present
+          ? data.breakSeconds.value
+          : this.breakSeconds,
       payJson: data.payJson.present ? data.payJson.value : this.payJson,
       company: data.company.present ? data.company.value : this.company,
       note: data.note.present ? data.note.value : this.note,
@@ -868,9 +991,11 @@ class ActivePunchRow extends DataClass implements Insertable<ActivePunchRow> {
   @override
   String toString() {
     return (StringBuffer('ActivePunchRow(')
+          ..write('pausedAt: $pausedAt, ')
           ..write('id: $id, ')
           ..write('startedAt: $startedAt, ')
           ..write('category: $category, ')
+          ..write('breakSeconds: $breakSeconds, ')
           ..write('payJson: $payJson, ')
           ..write('company: $company, ')
           ..write('note: $note')
@@ -879,56 +1004,76 @@ class ActivePunchRow extends DataClass implements Insertable<ActivePunchRow> {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, startedAt, category, payJson, company, note);
+  int get hashCode => Object.hash(
+    pausedAt,
+    id,
+    startedAt,
+    category,
+    breakSeconds,
+    payJson,
+    company,
+    note,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is ActivePunchRow &&
+          other.pausedAt == this.pausedAt &&
           other.id == this.id &&
           other.startedAt == this.startedAt &&
           other.category == this.category &&
+          other.breakSeconds == this.breakSeconds &&
           other.payJson == this.payJson &&
           other.company == this.company &&
           other.note == this.note);
 }
 
 class ActivePunchRowsCompanion extends UpdateCompanion<ActivePunchRow> {
+  final Value<DateTime?> pausedAt;
   final Value<int> id;
   final Value<DateTime> startedAt;
   final Value<String> category;
+  final Value<int> breakSeconds;
   final Value<String> payJson;
   final Value<String> company;
   final Value<String> note;
   const ActivePunchRowsCompanion({
+    this.pausedAt = const Value.absent(),
     this.id = const Value.absent(),
     this.startedAt = const Value.absent(),
     this.category = const Value.absent(),
+    this.breakSeconds = const Value.absent(),
     this.payJson = const Value.absent(),
     this.company = const Value.absent(),
     this.note = const Value.absent(),
   });
   ActivePunchRowsCompanion.insert({
+    this.pausedAt = const Value.absent(),
     this.id = const Value.absent(),
     required DateTime startedAt,
     required String category,
+    this.breakSeconds = const Value.absent(),
     this.payJson = const Value.absent(),
     this.company = const Value.absent(),
     this.note = const Value.absent(),
   }) : startedAt = Value(startedAt),
        category = Value(category);
   static Insertable<ActivePunchRow> custom({
+    Expression<DateTime>? pausedAt,
     Expression<int>? id,
     Expression<DateTime>? startedAt,
     Expression<String>? category,
+    Expression<int>? breakSeconds,
     Expression<String>? payJson,
     Expression<String>? company,
     Expression<String>? note,
   }) {
     return RawValuesInsertable({
+      if (pausedAt != null) 'paused_at': pausedAt,
       if (id != null) 'id': id,
       if (startedAt != null) 'started_at': startedAt,
       if (category != null) 'category': category,
+      if (breakSeconds != null) 'break_seconds': breakSeconds,
       if (payJson != null) 'pay_json': payJson,
       if (company != null) 'company': company,
       if (note != null) 'note': note,
@@ -936,17 +1081,21 @@ class ActivePunchRowsCompanion extends UpdateCompanion<ActivePunchRow> {
   }
 
   ActivePunchRowsCompanion copyWith({
+    Value<DateTime?>? pausedAt,
     Value<int>? id,
     Value<DateTime>? startedAt,
     Value<String>? category,
+    Value<int>? breakSeconds,
     Value<String>? payJson,
     Value<String>? company,
     Value<String>? note,
   }) {
     return ActivePunchRowsCompanion(
+      pausedAt: pausedAt ?? this.pausedAt,
       id: id ?? this.id,
       startedAt: startedAt ?? this.startedAt,
       category: category ?? this.category,
+      breakSeconds: breakSeconds ?? this.breakSeconds,
       payJson: payJson ?? this.payJson,
       company: company ?? this.company,
       note: note ?? this.note,
@@ -956,6 +1105,9 @@ class ActivePunchRowsCompanion extends UpdateCompanion<ActivePunchRow> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (pausedAt.present) {
+      map['paused_at'] = Variable<DateTime>(pausedAt.value);
+    }
     if (id.present) {
       map['id'] = Variable<int>(id.value);
     }
@@ -964,6 +1116,9 @@ class ActivePunchRowsCompanion extends UpdateCompanion<ActivePunchRow> {
     }
     if (category.present) {
       map['category'] = Variable<String>(category.value);
+    }
+    if (breakSeconds.present) {
+      map['break_seconds'] = Variable<int>(breakSeconds.value);
     }
     if (payJson.present) {
       map['pay_json'] = Variable<String>(payJson.value);
@@ -980,9 +1135,11 @@ class ActivePunchRowsCompanion extends UpdateCompanion<ActivePunchRow> {
   @override
   String toString() {
     return (StringBuffer('ActivePunchRowsCompanion(')
+          ..write('pausedAt: $pausedAt, ')
           ..write('id: $id, ')
           ..write('startedAt: $startedAt, ')
           ..write('category: $category, ')
+          ..write('breakSeconds: $breakSeconds, ')
           ..write('payJson: $payJson, ')
           ..write('company: $company, ')
           ..write('note: $note')
@@ -4011,6 +4168,7 @@ typedef $$ShiftRowsTableCreateCompanionBuilder =
       required DateTime startAt,
       required DateTime endAt,
       required String category,
+      Value<int> breakSeconds,
       Value<String> payJson,
       Value<String> company,
       Value<String> note,
@@ -4025,6 +4183,7 @@ typedef $$ShiftRowsTableUpdateCompanionBuilder =
       Value<DateTime> startAt,
       Value<DateTime> endAt,
       Value<String> category,
+      Value<int> breakSeconds,
       Value<String> payJson,
       Value<String> company,
       Value<String> note,
@@ -4060,6 +4219,11 @@ class $$ShiftRowsTableFilterComposer
 
   ColumnFilters<String> get category => $composableBuilder(
     column: $table.category,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get breakSeconds => $composableBuilder(
+    column: $table.breakSeconds,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4123,6 +4287,11 @@ class $$ShiftRowsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get breakSeconds => $composableBuilder(
+    column: $table.breakSeconds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get payJson => $composableBuilder(
     column: $table.payJson,
     builder: (column) => ColumnOrderings(column),
@@ -4174,6 +4343,11 @@ class $$ShiftRowsTableAnnotationComposer
 
   GeneratedColumn<String> get category =>
       $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<int> get breakSeconds => $composableBuilder(
+    column: $table.breakSeconds,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get payJson =>
       $composableBuilder(column: $table.payJson, builder: (column) => column);
@@ -4228,6 +4402,7 @@ class $$ShiftRowsTableTableManager
                 Value<DateTime> startAt = const Value.absent(),
                 Value<DateTime> endAt = const Value.absent(),
                 Value<String> category = const Value.absent(),
+                Value<int> breakSeconds = const Value.absent(),
                 Value<String> payJson = const Value.absent(),
                 Value<String> company = const Value.absent(),
                 Value<String> note = const Value.absent(),
@@ -4240,6 +4415,7 @@ class $$ShiftRowsTableTableManager
                 startAt: startAt,
                 endAt: endAt,
                 category: category,
+                breakSeconds: breakSeconds,
                 payJson: payJson,
                 company: company,
                 note: note,
@@ -4254,6 +4430,7 @@ class $$ShiftRowsTableTableManager
                 required DateTime startAt,
                 required DateTime endAt,
                 required String category,
+                Value<int> breakSeconds = const Value.absent(),
                 Value<String> payJson = const Value.absent(),
                 Value<String> company = const Value.absent(),
                 Value<String> note = const Value.absent(),
@@ -4266,6 +4443,7 @@ class $$ShiftRowsTableTableManager
                 startAt: startAt,
                 endAt: endAt,
                 category: category,
+                breakSeconds: breakSeconds,
                 payJson: payJson,
                 company: company,
                 note: note,
@@ -4298,18 +4476,22 @@ typedef $$ShiftRowsTableProcessedTableManager =
     >;
 typedef $$ActivePunchRowsTableCreateCompanionBuilder =
     ActivePunchRowsCompanion Function({
+      Value<DateTime?> pausedAt,
       Value<int> id,
       required DateTime startedAt,
       required String category,
+      Value<int> breakSeconds,
       Value<String> payJson,
       Value<String> company,
       Value<String> note,
     });
 typedef $$ActivePunchRowsTableUpdateCompanionBuilder =
     ActivePunchRowsCompanion Function({
+      Value<DateTime?> pausedAt,
       Value<int> id,
       Value<DateTime> startedAt,
       Value<String> category,
+      Value<int> breakSeconds,
       Value<String> payJson,
       Value<String> company,
       Value<String> note,
@@ -4324,6 +4506,11 @@ class $$ActivePunchRowsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<DateTime> get pausedAt => $composableBuilder(
+    column: $table.pausedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -4336,6 +4523,11 @@ class $$ActivePunchRowsTableFilterComposer
 
   ColumnFilters<String> get category => $composableBuilder(
     column: $table.category,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get breakSeconds => $composableBuilder(
+    column: $table.breakSeconds,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4364,6 +4556,11 @@ class $$ActivePunchRowsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<DateTime> get pausedAt => $composableBuilder(
+    column: $table.pausedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -4376,6 +4573,11 @@ class $$ActivePunchRowsTableOrderingComposer
 
   ColumnOrderings<String> get category => $composableBuilder(
     column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get breakSeconds => $composableBuilder(
+    column: $table.breakSeconds,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -4404,6 +4606,9 @@ class $$ActivePunchRowsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<DateTime> get pausedAt =>
+      $composableBuilder(column: $table.pausedAt, builder: (column) => column);
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -4412,6 +4617,11 @@ class $$ActivePunchRowsTableAnnotationComposer
 
   GeneratedColumn<String> get category =>
       $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<int> get breakSeconds => $composableBuilder(
+    column: $table.breakSeconds,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get payJson =>
       $composableBuilder(column: $table.payJson, builder: (column) => column);
@@ -4460,32 +4670,40 @@ class $$ActivePunchRowsTableTableManager
               $$ActivePunchRowsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<DateTime?> pausedAt = const Value.absent(),
                 Value<int> id = const Value.absent(),
                 Value<DateTime> startedAt = const Value.absent(),
                 Value<String> category = const Value.absent(),
+                Value<int> breakSeconds = const Value.absent(),
                 Value<String> payJson = const Value.absent(),
                 Value<String> company = const Value.absent(),
                 Value<String> note = const Value.absent(),
               }) => ActivePunchRowsCompanion(
+                pausedAt: pausedAt,
                 id: id,
                 startedAt: startedAt,
                 category: category,
+                breakSeconds: breakSeconds,
                 payJson: payJson,
                 company: company,
                 note: note,
               ),
           createCompanionCallback:
               ({
+                Value<DateTime?> pausedAt = const Value.absent(),
                 Value<int> id = const Value.absent(),
                 required DateTime startedAt,
                 required String category,
+                Value<int> breakSeconds = const Value.absent(),
                 Value<String> payJson = const Value.absent(),
                 Value<String> company = const Value.absent(),
                 Value<String> note = const Value.absent(),
               }) => ActivePunchRowsCompanion.insert(
+                pausedAt: pausedAt,
                 id: id,
                 startedAt: startedAt,
                 category: category,
+                breakSeconds: breakSeconds,
                 payJson: payJson,
                 company: company,
                 note: note,

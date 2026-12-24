@@ -122,6 +122,13 @@ void main() {
     ]) {
       await original.customStatement('DROP TABLE $table');
     }
+    for (final sql in [
+      'ALTER TABLE shift_rows DROP COLUMN break_seconds',
+      'ALTER TABLE active_punch_rows DROP COLUMN break_seconds',
+      'ALTER TABLE active_punch_rows DROP COLUMN paused_at',
+    ]) {
+      await original.customStatement(sql);
+    }
     await original.customStatement('PRAGMA user_version = 1');
     await original.close();
     final migrated = AppDatabase(NativeDatabase(file));

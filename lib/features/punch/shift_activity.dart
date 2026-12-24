@@ -40,7 +40,13 @@ final shiftActivityProvider = Provider.autoDispose<void>((ref) {
         ? null
         : {
             'start': punch.startedAt.millisecondsSinceEpoch,
-            'category': strings.categoryLabel(punch.category),
+            // Der sichtbare Beginn bleibt echt. Nur die Systemuhr wird
+            // um abgeschlossene Pausen verschoben oder als Text angehalten.
+            if (punch.breakSeconds > 0) 'timerStart': punch.timerStart.millisecondsSinceEpoch,
+            if (punch.pausedAt != null) 'frozen': formatElapsed(punch.workedAt(punch.pausedAt!)),
+            'category': punch.pausedAt == null
+                ? strings.categoryLabel(punch.category)
+                : '${strings.pause} · ${strings.categoryLabel(punch.category)}',
             'since': strings.punchRunningSince(formatTimeHm(punch.startedAt)),
           };
 

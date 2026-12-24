@@ -10,11 +10,7 @@ import '../../state/providers.dart';
 import '../common/widgets.dart';
 
 /// Öffnet den Editor zum Anlegen (`shift == null`) oder Bearbeiten einer Schicht.
-Future<void> showShiftEditor(
-  BuildContext context, {
-  ShiftEntry? shift,
-  DateTime? initialDate,
-}) {
+Future<void> showShiftEditor(BuildContext context, {ShiftEntry? shift, DateTime? initialDate}) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -44,8 +40,23 @@ class _ShiftEditorSheetState extends ConsumerState<ShiftEditorSheet> {
   late final TextEditingController _note;
   final _overtime = TextEditingController();
 
+  final _pause = TextEditingController();
+
+  /// Ganze Minuten genügen für Nachträge. Bei gestempelten Pausen erhält
+  /// das optionale Sekundenfeld die Genauigkeit auch nach einer Korrektur.
+  int? get _breakSeconds {
+    final text = _pause.text.trim();
+    if (text.isEmpty) return 0;
+    if (!RegExp(r'^\d{1,7}(:[0-5]\d)?$').hasMatch(text)) return null;
+    final parts = text.split(':');
+    final seconds = int.parse(parts.first) * 60 + (parts.length == 2 ? int.parse(parts.last) : 0);
+    return seconds <= _endDt.difference(_startDt).inSeconds ? seconds : null;
+  }
+
   int? get _minutes {
-    final duration = (_endDt.difference(_startDt).inSeconds / 60).round();
+    final pause = _breakSeconds;
+    if (pause == null) return null;
+    final duration = ((_endDt.difference(_startDt).inSeconds - pause) / 60).round();
     if (_category == ShiftCategory.overtime) return duration;
     return parseOvertime(_overtime.text, duration);
   }
@@ -61,6 +72,12 @@ class _ShiftEditorSheetState extends ConsumerState<ShiftEditorSheet> {
       _start = TimeOfDay.fromDateTime(shift.start);
       _end = TimeOfDay.fromDateTime(shift.end);
       _company = shift.company;
+      if (shift.breakSeconds > 0) {
+        final seconds = shift.breakSeconds;
+        _pause.text = seconds % 60 == 0
+            ? '${seconds ~/ 60}'
+            : '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, "0")}';
+      }
       _category = shift.category;
       if (shift.category != ShiftCategory.overtime && shift.overtimeMinutes > 0) {
         final m = shift.overtimeMinutes;
@@ -79,6 +96,7 @@ class _ShiftEditorSheetState extends ConsumerState<ShiftEditorSheet> {
 
   @override
   void dispose() {
+    _pause.dispose();
     _overtime.dispose();
     _note.dispose();
     super.dispose();
@@ -110,13 +128,11 @@ class _ShiftEditorSheetState extends ConsumerState<ShiftEditorSheet> {
   }
 
   Future<TimeOfDay?> _pickTime(TimeOfDay initial) => showTimePicker(
-        context: context,
-        initialTime: initial,
-        builder: (ctx, child) => MediaQuery(
-          data: MediaQuery.of(ctx).copyWith(alwaysUse24HourFormat: true),
-          child: child!,
-        ),
-      );
+    context: context,
+    initialTime: initial,
+    builder: (ctx, child) =>
+        MediaQuery(data: MediaQuery.of(ctx).copyWith(alwaysUse24HourFormat: true), child: child!),
+  );
 
   /// Legt eine manuelle Schicht an oder aktualisiert die vorhandene. Beim
   /// Bearbeiten bleiben ID, ursprüngliche Erfassungsart und Erstellungszeit
@@ -134,6 +150,7 @@ class _ShiftEditorSheetState extends ConsumerState<ShiftEditorSheet> {
         end: _endDt,
         company: _company,
         category: _category,
+        breakSeconds: _breakSeconds!,
         overtimeMinutes: minutes,
         source: ShiftSource.manual,
         note: _note.text.trim(),
@@ -145,6 +162,7 @@ class _ShiftEditorSheetState extends ConsumerState<ShiftEditorSheet> {
           end: _endDt,
           company: _company,
           category: _category,
+          breakSeconds: _breakSeconds!,
           overtimeMinutes: minutes,
           note: _note.text.trim(),
         ),
@@ -166,42 +184,28 @@ class _ShiftEditorSheetState extends ConsumerState<ShiftEditorSheet> {
     // über Mitternacht läuft.
     final calc = calculateShift(
       _startDt,
-      _endDt,
+      _endDt.subtract(Duration(seconds: _breakSeconds ?? 0)),
       pay.rate,
       settings.rounding,
       currency: pay.currency,
     );
 
-    Widget pickerButton(
-      String label,
-      String value,
-      VoidCallback onTap, {
-      Key? key,
-    }) =>
-        Expanded(
-          child: OutlinedButton(
-            key: key,
-            onPressed: onTap,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  label,
-                  style: const TextStyle(fontSize: 11, color: AppColors.muted),
-                ),
-                Text(value, style: const TextStyle(fontWeight: FontWeight.w700)),
-              ],
-            ),
-          ),
-        );
+    Widget pickerButton(String label, String value, VoidCallback onTap, {Key? key}) => Expanded(
+      child: OutlinedButton(
+        key: key,
+        onPressed: onTap,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(label, style: const TextStyle(fontSize: 11, color: AppColors.muted)),
+            Text(value, style: const TextStyle(fontWeight: FontWeight.w700)),
+          ],
+        ),
+      ),
+    );
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(
-        20,
-        0,
-        20,
-        MediaQuery.of(context).viewInsets.bottom + 20,
-      ),
+      padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.of(context).viewInsets.bottom + 20),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -209,10 +213,8 @@ class _ShiftEditorSheetState extends ConsumerState<ShiftEditorSheet> {
           children: [
             Text(
               widget.shift == null ? s.editorAddTitle : s.editorEditTitle,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.navy,
-                  ),
+              style: Theme.of(context).textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w800, color: AppColors.navy),
             ),
             const SizedBox(height: 16),
             Row(
@@ -257,34 +259,34 @@ class _ShiftEditorSheetState extends ConsumerState<ShiftEditorSheet> {
               ),
             const SizedBox(height: 16),
             CompanyPicker(
-                companies: settings.profile.companies,
-                value: _company,
-                onChanged: (v) => setState(() => _company = v ?? '')),
-            Text(
-              s.editorCategory,
-              style: const TextStyle(fontWeight: FontWeight.w600),
+              companies: settings.profile.companies,
+              value: _company,
+              onChanged: (v) => setState(() => _company = v ?? ''),
             ),
+            Text(s.editorCategory, style: const TextStyle(fontWeight: FontWeight.w600)),
             const SizedBox(height: 8),
-            CategoryChips(
-              selected: _category,
-              onSelected: (c) => setState(() => _category = c),
+            CategoryChips(selected: _category, onSelected: (c) => setState(() => _category = c)),
+            const SizedBox(height: 16),
+            EntryField(
+              key: const Key('private-break-input'),
+              controller: _pause,
+              label: '${s.pause} (min / min:ss)',
+              error: _breakSeconds == null ? s.invalidBreak : null,
+              onChanged: (_) => setState(() {}),
             ),
             const SizedBox(height: 16),
             if (_category == ShiftCategory.overtime)
               Text('${s.overtimeLabel}: ${formatMinutesAsClock(calc.rawMinutes)}')
             else
               EntryField(
-                  key: const Key('overtime-input'),
-                  controller: _overtime,
-                  label: s.overtimeInput,
-                  error: _minutes == null ? s.invalidOvertime : null,
-                  onChanged: (_) => setState(() {})),
+                key: const Key('overtime-input'),
+                controller: _overtime,
+                label: s.overtimeInput,
+                error: _breakSeconds != null && _minutes == null ? s.invalidOvertime : null,
+                onChanged: (_) => setState(() {}),
+              ),
             const SizedBox(height: 12),
-            EntryField(
-              controller: _note,
-              maxLines: 2,
-              label: s.editorNote,
-            ),
+            EntryField(controller: _note, maxLines: 2, label: s.editorNote),
             const SizedBox(height: 16),
             if (!_identical)
               Container(
@@ -300,26 +302,17 @@ class _ShiftEditorSheetState extends ConsumerState<ShiftEditorSheet> {
                   children: [
                     Text(
                       s.editorPreview,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.muted,
-                      ),
+                      style: const TextStyle(fontSize: 12, color: AppColors.muted),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       '${formatCurrency(calc.hourlyRate, lang, pay.currency)} × ${formatHoursDecimal(calc.roundedHours, lang)} = ${formatCurrency(calc.earnings, lang, pay.currency)}',
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.navy,
-                      ),
+                      style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.navy),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       '${s.rawTime}: ${formatMinutesAsClock(calc.rawMinutes)} · ${s.roundingOutcomeText(calc)}',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.muted,
-                      ),
+                      style: const TextStyle(fontSize: 12, color: AppColors.muted),
                     ),
                   ],
                 ),

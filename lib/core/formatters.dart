@@ -93,3 +93,9 @@ double? parseLocalizedDecimal(String input) {
   }
   return double.tryParse(s);
 }
+
+String formatElapsed(Duration duration) {
+ final safe=duration.isNegative?Duration.zero:duration;
+ String two(int n)=>n.toString().padLeft(2,'0');
+ return '${two(safe.inHours)}:${two(safe.inMinutes%60)}:${two(safe.inSeconds%60)}';
+}

@@ -72,9 +72,16 @@ private struct ShiftMark: Shape {
 /// iOS zeichnet die Dauer selbst weiter, auch wenn Flutter im Hintergrund ruht.
 private struct DurationLabel: View {
     let start: Date
+    let frozen: String?
 
     var body: some View {
-        Text(timerInterval: start...Date.distantFuture, countsDown: false)
+        Group {
+            if let frozen {
+                Text(verbatim: frozen)
+            } else {
+                Text(timerInterval: start...Date.distantFuture, countsDown: false)
+            }
+        }
             .monospacedDigit()
             // Der Systemtimer reserviert Platz für weitere Ziffern. Deshalb
             // wird auch der Text innerhalb seiner eigenen Fläche zentriert.
@@ -100,7 +107,7 @@ struct ShiftWidget: Widget {
                         .minimumScaleFactor(0.75)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                DurationLabel(start: context.attributes.start)
+                DurationLabel(start: context.state.timerStart ?? context.attributes.start, frozen: context.state.frozen)
                     .font(.system(size: 27, weight: .semibold, design: .rounded))
                     .frame(width: 132)
                     .padding(.vertical, 12)
@@ -120,7 +127,7 @@ struct ShiftWidget: Widget {
                     }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    DurationLabel(start: context.attributes.start).font(.headline)
+                    DurationLabel(start: context.state.timerStart ?? context.attributes.start, frozen: context.state.frozen).font(.headline)
                         .frame(width: 96)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
@@ -133,7 +140,7 @@ struct ShiftWidget: Widget {
             } compactLeading: {
                 ShiftLogo(size: 20)
             } compactTrailing: {
-                DurationLabel(start: context.attributes.start).font(.caption)
+                DurationLabel(start: context.state.timerStart ?? context.attributes.start, frozen: context.state.frozen).font(.caption)
                     .frame(width: 58)
             } minimal: {
                 ShiftLogo(size: 20)

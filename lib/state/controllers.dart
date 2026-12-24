@@ -25,9 +25,7 @@ class DriftSettingsActions implements SettingsActions {
 
   /// Wendet die Änderung auf die zuletzt gelesenen Einstellungen an, damit
   /// ein einzelnes Formular die übrigen Felder nicht selbst mitführen muss.
-  Future<void> _update(
-    AppSettings Function(AppSettings current) change,
-  ) =>
+  Future<void> _update(AppSettings Function(AppSettings current) change) =>
       _db.transaction(() async {
         // Änderungen aus mehreren Feldern dürfen einander nicht überschreiben.
         await _db.saveSettings(change(await _db.loadSettings()));
@@ -50,30 +48,25 @@ class DriftSettingsActions implements SettingsActions {
 
   @override
   Future<void> acceptConsent() => _update(
-        (s) => s.copyWith(
-          profile: s.profile.copyWith(setupPending: !s.tourCompleted),
-          consent: s.consent.copyWith(
-            agbAccepted: true,
-            privacyAccepted: true,
-            permissionsAccepted: true,
-            acceptedAt: DateTime.now(),
-          ),
-        ),
-      );
+    (s) => s.copyWith(
+      profile: s.profile.copyWith(setupPending: !s.tourCompleted),
+      consent: s.consent.copyWith(
+        agbAccepted: true,
+        privacyAccepted: true,
+        permissionsAccepted: true,
+        acceptedAt: DateTime.now(),
+      ),
+    ),
+  );
 
   /// Widerruf: Pflicht-Häkchen zurücksetzen (Schichten bleiben erhalten).
   @override
-  Future<void> revokeConsent() => _update(
-        (s) => s.copyWith(
-          consent: const ConsentSettings(),
-          tourCompleted: s.tourCompleted,
-        ),
-      );
+  Future<void> revokeConsent() =>
+      _update((s) => s.copyWith(consent: const ConsentSettings(), tourCompleted: s.tourCompleted));
 
   @override
-  Future<void> setMicrophoneEnabled(bool enabled) => _update(
-        (s) => s.copyWith(consent: s.consent.copyWith(microphoneEnabled: enabled)),
-      );
+  Future<void> setMicrophoneEnabled(bool enabled) =>
+      _update((s) => s.copyWith(consent: s.consent.copyWith(microphoneEnabled: enabled)));
 
   @override
   Future<void> setTourCompleted(bool completed) =>
@@ -99,21 +92,28 @@ class ShiftActions {
   Future<void> startPunch(ShiftCategory category, {String company = ''}) async {
     final start = _now();
     final pay = (await _db.loadSettings()).pay;
-    await _db
-        .startPunch(ActivePunch(company: company, startedAt: start, category: category, pay: pay));
+    await _db.startPunch(
+      ActivePunch(company: company, startedAt: start, category: category, pay: pay),
+    );
   }
+
+  Future<void> toggleBreak(ActivePunch active) => _db.toggleBreak(active, _now());
 
   /// Beendet die laufende Sitzung und speichert die Schicht.
   Future<ShiftEntry> stopPunch(ActivePunch active) async {
     final now = _now();
+    if (now.isBefore(active.pausedAt ?? active.timerStart)) throw StateError("Gerätezeit prüfen");
     // Nur das Schichtende wird bei sehr kurzem Stempeln verschoben. Der
     // Erstellungszeitpunkt bleibt der tatsächliche Zeitpunkt des
     // Ausstempelns.
     final minimumEnd = active.startedAt.add(minimumPunchDuration);
-    final end = now.isBefore(minimumEnd) ? minimumEnd : now;
+    final end = active.pausedAt == null && active.breakSeconds == 0 && now.isBefore(minimumEnd)
+        ? minimumEnd
+        : now;
     final entry = ShiftEntry(
       id: _newId(),
       start: active.startedAt,
+      breakSeconds: active.breaksAt(now),
       pay: active.pay,
       end: end,
       category: active.category,
@@ -122,7 +122,7 @@ class ShiftActions {
       company: active.company,
       note: active.note,
     );
-    await _db.finishPunch(entry);
+    await _db.finishPunch(entry, active);
     return entry;
   }
 
@@ -134,6 +134,7 @@ class ShiftActions {
     String company = '',
     String note = '',
     int overtimeMinutes = 0,
+    int breakSeconds = 0,
   }) async {
     final pay = (await _db.loadSettings()).pay;
     await _db.insertShift(
@@ -142,6 +143,7 @@ class ShiftActions {
         start: start,
         pay: pay,
         overtimeMinutes: overtimeMinutes,
+        breakSeconds: breakSeconds,
         end: end,
         category: category,
         source: source,

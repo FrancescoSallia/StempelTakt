@@ -295,17 +295,28 @@ extension PaySettings on AppSettings {
 class ActivePunch {
   const ActivePunch({
     required this.startedAt,
+    this.pausedAt,
     required this.pay,
     required this.category,
     this.company = '',
     this.note = '',
+    this.breakSeconds = 0,
   });
 
   final DateTime startedAt;
+  final DateTime? pausedAt;
+
+  /// Abgeschlossene Pausen verschieben nur den Bezugspunkt für die Anzeige.
+  /// Eine laufende Pause friert die Arbeitszeit an ihrem Beginn ein.
+  DateTime get timerStart => startedAt.add(Duration(seconds:breakSeconds));
+  Duration workedAt(DateTime now) => (pausedAt ?? now).difference(timerStart);
+  int breaksAt(DateTime now) => breakSeconds + (pausedAt==null?0:now.difference(pausedAt!).inSeconds);
+
   final PayTerms pay;
   final ShiftCategory category;
   final String company;
   final String note;
+  final int breakSeconds;
 }
 
 /// Ein abgeschlossener Arbeitszeit-Eintrag.
@@ -321,6 +332,7 @@ class ShiftEntry {
     this.overtimeMinutes = 0,
     this.company = '',
     this.note = '',
+    this.breakSeconds = 0,
   });
 
   final String id;
@@ -332,13 +344,16 @@ class ShiftEntry {
   final PayTerms pay;
   final int overtimeMinutes;
 
+  Duration get worked => end.difference(start)-Duration(seconds:breakSeconds);
+
   /// Als Überstundenschicht markierte Einträge zählen vollständig.
   /// Bei allen anderen Schichten ist nur der angegebene Anteil gemeint.
   int get recordedOvertime => category == ShiftCategory.overtime
-      ? (end.difference(start).inSeconds / 60).round()
+      ? (worked.inSeconds / 60).round()
       : overtimeMinutes;
   final String company;
   final String note;
+  final int breakSeconds;
 
   /// Lokales Datum (Tag des Schichtbeginns) als `YYYY-MM-DD`.
   String get dateIso => toDateIso(start);
@@ -348,11 +363,13 @@ class ShiftEntry {
     DateTime? end,
     ShiftCategory? category,
     int? overtimeMinutes,
+    int? breakSeconds,
     String? company,
     String? note,
   }) =>
       ShiftEntry(
         id: id,
+        breakSeconds:breakSeconds??this.breakSeconds,
         start: start ?? this.start,
         end: end ?? this.end,
         category: category ?? this.category,

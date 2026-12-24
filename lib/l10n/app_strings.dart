@@ -128,6 +128,9 @@ abstract class AppStrings {
   String workedDaysInMonth(int count);
 
   // ── Stempeln ──────────────────────────────────────────────────────────
+  String get pause => switch(language){AppLanguage.de=>'Pause',AppLanguage.en=>'Break',AppLanguage.it=>'Pausa'};
+  String get resume => switch(language){AppLanguage.de=>'Fortsetzen',AppLanguage.en=>'Resume',AppLanguage.it=>'Riprendi'};
+  String get invalidBreak => switch(language){AppLanguage.de=>'Bitte gültige Pausenminuten innerhalb der Schicht angeben.',AppLanguage.en=>'Enter valid break minutes within the shift.',AppLanguage.it=>'Inserisci minuti di pausa validi entro il turno.'};
   String get punchStart;
   String get punchStop;
   String punchRunningSince(String time);
@@ -280,6 +283,7 @@ abstract class AppStrings {
   String get rateLabel;
   String get rateHelp;
   String get rateInvalid;
+  String get roundingHelpText;
   String get roundingSection;
   String get roundingIntervalTitle;
   String intervalOption(int minutes);

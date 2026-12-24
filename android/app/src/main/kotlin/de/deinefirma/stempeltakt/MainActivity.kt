@@ -24,7 +24,9 @@ class MainActivity : FlutterFragmentActivity() {
                     notification.show(
                         call.argument<Number>("start")!!.toLong(),
                         call.argument<String>("category")!!,
-                        call.argument<String>("since")!!
+                        call.argument<String>("since")!!,
+                        call.argument<Number>("timerStart")?.toLong(),
+                        call.argument<String>("frozen")
                     )
                 }
                 result.success(null)

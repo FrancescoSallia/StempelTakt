@@ -26,7 +26,7 @@ void main() {
   late AppDatabase db;
   late TeamStore store;
   late int a, b;
-  for (final version in [3, 4]) {
+  for (final version in [3, 4, 5]) {
     test(
       'Migration von v$version behält Privatdaten samt Timer, Fremdschlüssel und Neustart',
       () async {
@@ -44,19 +44,28 @@ void main() {
           note: 'Test',
         );
         await actions.startPunch(ShiftCategory.late);
-        for (final table in [
-          'shift_change_rows',
-          'team_break_rows',
-          'team_shift_rows',
-          'employee_rate_rows',
-          'employee_rows',
-          'business_rows',
-        ]) {
-          await old.customStatement('DROP TABLE $table');
+        if (version < 5) {
+          for (final table in [
+            'shift_change_rows',
+            'team_break_rows',
+            'team_shift_rows',
+            'employee_rate_rows',
+            'employee_rows',
+            'business_rows',
+          ]) {
+            await old.customStatement('DROP TABLE $table');
+          }
         }
         if (version == 3) {
           await old.customStatement('ALTER TABLE active_punch_rows DROP COLUMN company');
           await old.customStatement('ALTER TABLE shift_rows DROP COLUMN company');
+        }
+        for (final sql in [
+          'ALTER TABLE shift_rows DROP COLUMN break_seconds',
+          'ALTER TABLE active_punch_rows DROP COLUMN break_seconds',
+          'ALTER TABLE active_punch_rows DROP COLUMN paused_at',
+        ]) {
+          await old.customStatement(sql);
         }
         await old.customStatement('PRAGMA user_version=$version');
         await old.close();

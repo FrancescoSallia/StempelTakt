@@ -71,7 +71,7 @@ class StringsDe extends AppStrings {
       'Beim Einstempeln oder Anlegen einer Schicht werden Stundensatz und Währung gespeichert. Spätere Änderungen gelten nur für neue Schichten.';
   @override
   String get sessionHelp =>
-      'Nach dem Einstempeln können Sie die App schließen. Die Startzeit bleibt auf dem Gerät gespeichert. Öffnen Sie die App zum Ausstempeln wieder.';
+      'Mit Pause und Fortsetzen erfassen Sie Unterbrechungen. Start und Pausen bleiben auch bei geschlossener App gespeichert.';
   @override
   String get regularTime => 'Reguläre Zeit';
   @override
@@ -275,7 +275,7 @@ class StringsDe extends AppStrings {
   @override
   String get punchIdleHint => 'Tippen Sie auf den Stempel, um Ihre Schicht zu starten.';
   @override
-  String get punchRunningHint => 'Tippen Sie erneut, um die Schicht zu beenden und zu speichern.';
+  String get punchRunningHint => 'Tippen Sie auf Pause oder beenden Sie die Schicht mit dem Stempelknopf.';
   @override
   String get punchTodayTitle => 'Heute';
   @override
@@ -481,6 +481,8 @@ class StringsDe extends AppStrings {
   @override
   String get rateInvalid => 'Bitte geben Sie eine gültige Zahl ein.';
   @override
+  String get roundingHelpText => 'Gerundet wird die Arbeitsdauer nach Pausenabzug. Beginn und Ende bleiben unverändert.';
+  @override
   String get roundingSection => 'Rundungslogik';
   @override
   String get roundingIntervalTitle => 'Rundungsintervall (Blockgröße)';
@@ -647,7 +649,7 @@ class StringsDe extends AppStrings {
   @override
   String tourBody(TourStep step) => switch (step) {
         TourStep.punch =>
-          'Ein Tipp startet Ihre Schicht, ein weiterer Tipp beendet und speichert sie. Der Button pulsiert, solange die Zeit läuft.',
+          'Mit „Pause“ halten Sie die Arbeitszeit an. „Fortsetzen“ zählt weiter. Beim Ausstempeln endet auch eine offene Pause. Start und Pausen bleiben nach dem Schließen gespeichert.',
         TourStep.shifts =>
           'Wählen Sie vor dem Stempeln die Schichtart und optional das Unternehmen. Beides lässt sich später im Eintrag ändern.',
         TourStep.voice =>

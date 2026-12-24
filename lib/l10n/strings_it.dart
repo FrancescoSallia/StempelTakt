@@ -71,7 +71,7 @@ class StringsIt extends AppStrings {
       'La paga oraria e la valuta vengono salvate all’inizio del turno o quando lo aggiungi. Le modifiche valgono solo per i nuovi turni.';
   @override
   String get sessionHelp =>
-      'Puoi chiudere l’app dopo aver timbrato. L’ora di inizio resta sul dispositivo. Riapri l’app per timbrare l’uscita.';
+      'Usa Pausa e Riprendi per registrare le pause. Inizio e pause restano salvati anche con l’app chiusa.';
   @override
   String get regularTime => 'Ore ordinarie';
   @override
@@ -272,7 +272,7 @@ class StringsIt extends AppStrings {
   @override
   String get punchIdleHint => 'Tocca il timbro per iniziare il turno.';
   @override
-  String get punchRunningHint => 'Tocca di nuovo per terminare e salvare il turno.';
+  String get punchRunningHint => 'Tocca Pausa o termina il turno con il pulsante di timbratura.';
   @override
   String get punchTodayTitle => 'Oggi';
   @override
@@ -475,6 +475,8 @@ class StringsIt extends AppStrings {
   @override
   String get rateInvalid => 'Inserisci un numero valido.';
   @override
+  String get roundingHelpText => 'Si arrotonda la durata del lavoro dopo aver sottratto le pause. Inizio e fine restano invariati.';
+  @override
   String get roundingSection => 'Arrotondamento';
   @override
   String get roundingIntervalTitle => 'Intervallo di arrotondamento';
@@ -640,7 +642,7 @@ class StringsIt extends AppStrings {
   @override
   String tourBody(TourStep step) => switch (step) {
         TourStep.punch =>
-          'Tocca il timbro per iniziare, poi di nuovo per terminare e salvare il turno. Il pulsante pulsa durante il turno.',
+          'Tocca Pausa per sospendere il conteggio e Riprendi per continuare. La timbratura di uscita termina anche la pausa. Inizio e pause restano salvati alla chiusura.',
         TourStep.shifts =>
           'Scegli il tipo di turno e, se vuoi, l’azienda prima di timbrare. Puoi modificarli in seguito.',
         TourStep.voice =>

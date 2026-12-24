@@ -7,12 +7,14 @@ class PunchButton extends StatefulWidget {
   const PunchButton({
     super.key,
     required this.active,
+    this.paused = false,
     required this.label,
     required this.onPressed,
   });
 
   /// `true`, wenn eine Schicht läuft (Button zeigt „Beenden“).
   final bool active;
+  final bool paused;
   final String label;
   final VoidCallback onPressed;
 
@@ -20,8 +22,7 @@ class PunchButton extends StatefulWidget {
   State<PunchButton> createState() => _PunchButtonState();
 }
 
-class _PunchButtonState extends State<PunchButton>
-    with SingleTickerProviderStateMixin {
+class _PunchButtonState extends State<PunchButton> with SingleTickerProviderStateMixin {
   late final AnimationController _pulse = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 2200),
@@ -45,7 +46,7 @@ class _PunchButtonState extends State<PunchButton>
   void _syncAnimation() {
     // Bei aktivierter Systemeinstellung „Bewegung reduzieren“ nicht pulsieren.
     final reduceMotion = MediaQuery.of(context).disableAnimations;
-    if (widget.active && !reduceMotion) {
+    if (widget.active && !widget.paused && !reduceMotion) {
       if (!_pulse.isAnimating) _pulse.repeat();
     } else {
       _pulse
@@ -79,9 +80,7 @@ class _PunchButtonState extends State<PunchButton>
                   height: 200,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppColors.navy.withValues(
-                      alpha: 0.35 * (1 - _pulse.value),
-                    ),
+                    color: AppColors.navy.withValues(alpha: 0.35 * (1 - _pulse.value)),
                   ),
                 ),
               ),
@@ -100,9 +99,7 @@ class _PunchButtonState extends State<PunchButton>
                 border: Border.all(color: AppColors.navy, width: 4),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.navy.withValues(
-                      alpha: active ? 0.35 : 0.18,
-                    ),
+                    color: AppColors.navy.withValues(alpha: active ? 0.35 : 0.18),
                     blurRadius: active ? 28 : 18,
                     offset: const Offset(0, 10),
                   ),

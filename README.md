@@ -83,6 +83,10 @@ Informiere Beschäftigte vor der Erfassung über die Verarbeitung ihrer Daten. P
 
 ## Stempeln und Schichten bearbeiten
 
+**Pause im Privatmodus** hält den Arbeitszeitzähler an. Mit **Fortsetzen** läuft er weiter. Du kannst mehrere Pausen nehmen oder direkt aus der Pause ausstempeln. Die App speichert die gesamte Pausendauer und den Beginn einer offenen Pause lokal. Im Editor kannst du die Summe in Minuten oder als Minuten und Sekunden korrigieren. Schichtliste und PDF zeigen den Abzug.
+
+**Beispiel** – 15:42 bis 22:12 ergeben 6 Stunden 30 Minuten. Nach einer tatsächlichen Pause von 30 Minuten bleiben 6 Stunden. Die Rundung verändert nur die Dauer nach Pausenabzug. Für abweichende Start- und Endzeiten bearbeitest du die Schicht separat.
+
 Wähle die Schichtart und tippe auf **Schicht starten**. Sobald die App den Start bestätigt, kannst du sie schließen oder das Gerät sperren. StempelTakt speichert die Startzeit und die Konditionen lokal. Der Timer berechnet die verstrichene Zeit beim Öffnen neu. Dafür muss im Hintergrund kein Prozess weiterlaufen.
 
 **Android** – Beim Einstempeln erscheint eine lautlose Benachrichtigung mit Schichtart, Startzeit und laufender Dauer. Erlaube ab Android 13 beim ersten Schichtstart die Benachrichtigungen. Wenn du sie ablehnst, kannst du weiter stempeln und die Berechtigung später in den Android-Einstellungen für StempelTakt aktivieren.
@@ -201,7 +205,7 @@ Die optionale Spracherkennung verwendet den Systemdienst von Android oder iOS. J
 - `lib/core` und `lib/l10n` sind **reines Dart** (keine Flutter-Imports) → schnell und isoliert testbar.
 - Die UI liest über Provider. Die Datenbank setzt beim Löschen alle Tabellen in einer gemeinsamen Transaktion zurück.
 - Die Texte verwenden `AppStrings` und die Erweiterung `TeamStrings` mit drei erforderlichen Sprachvarianten.
-- Drift-Schema 5 ergänzt sechs Teamtabellen. Ein offenes Ende kennzeichnet laufende Schichten und Pausen. Partielle eindeutige Indizes verhindern parallele Starts derselben Person und parallele Pausen derselben Schicht.
+- Drift-Schema 6 ergänzt den privaten Pausenstand und übernimmt die Daten älterer Versionen ohne Pausenabzug. Schema 5 ergänzt sechs Teamtabellen. Ein offenes Ende kennzeichnet laufende Schichten und Pausen. Partielle eindeutige Indizes verhindern parallele Starts derselben Person und parallele Pausen derselben Schicht.
 - `TeamStore` bündelt lokale Transaktionen. Riverpod trennt die Navigation und Datenströme beider Bereiche. Eine gemeinsame Uhr aktualisiert die Live-Anzeige ohne sekündliche Schreibzugriffe.
 - `local_auth` verwendet die Gerätesperre. Die manuelle Teamsicherung nutzt `file_picker` und `pointycastle` (scrypt und AES-GCM).
 - Die App summiert Geldbeträge in der kleinsten Einheit der jeweiligen Währung.

@@ -43,8 +43,6 @@ extension TeamStrings on AppStrings {
   String get staff => tr('Mitarbeiter', 'Employees', 'Dipendenti');
   String get addStaff => tr('Mitarbeiter anlegen', 'Add employee', 'Aggiungi dipendente');
   String get addWork => tr('Schicht eintragen', 'Add shift', 'Aggiungi turno');
-  String get pause => tr('Pause', 'Break', 'Pausa');
-  String get resume => tr('Fortsetzen', 'Resume', 'Riprendi');
   String get active => tr('Im Dienst', 'On duty', 'In servizio');
   String get inactive => tr('Frei', 'Off duty', 'Fuori servizio');
   String get archived => tr('Archiv', 'Archive', 'Archivio');

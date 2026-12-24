@@ -71,7 +71,7 @@ class StringsEn extends AppStrings {
       'Clocking in or adding a shift saves the rate and currency. Later changes apply only to new shifts.';
   @override
   String get sessionHelp =>
-      'You can close the app after clocking in. The start time stays on your device. Reopen the app to clock out.';
+      'Use Break and Resume to track breaks. Start time and breaks are saved even when the app is closed.';
   @override
   String get regularTime => 'Regular time';
   @override
@@ -273,7 +273,7 @@ class StringsEn extends AppStrings {
   @override
   String get punchIdleHint => 'Tap the stamp to start your shift.';
   @override
-  String get punchRunningHint => 'Tap again to end and save your shift.';
+  String get punchRunningHint => 'Tap Break or use the punch button to finish your shift.';
   @override
   String get punchTodayTitle => 'Today';
   @override
@@ -478,6 +478,8 @@ class StringsEn extends AppStrings {
   @override
   String get rateInvalid => 'Please enter a valid number.';
   @override
+  String get roundingHelpText => 'Rounding applies to time worked after breaks. Start and end times stay unchanged.';
+  @override
   String get roundingSection => 'Rounding';
   @override
   String get roundingIntervalTitle => 'Rounding interval (block size)';
@@ -642,7 +644,7 @@ class StringsEn extends AppStrings {
   @override
   String tourBody(TourStep step) => switch (step) {
         TourStep.punch =>
-          'One tap starts your shift, another tap ends and saves it. The button pulses while time is running.',
+          'Tap Break to pause work time and Resume to continue. Clocking out also ends an open break. Start time and breaks persist when the app closes.',
         TourStep.shifts =>
           'Select a shift type and optionally a company before clocking in. You can edit both later.',
         TourStep.voice =>

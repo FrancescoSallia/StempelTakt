@@ -8,6 +8,8 @@ struct ShiftAttributes: ActivityAttributes {
     struct ContentState: Codable, Hashable {
         let category: String
         let since: String
+        let timerStart: Date?
+        let frozen: String?
     }
 
     let start: Date

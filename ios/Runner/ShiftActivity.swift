@@ -38,7 +38,10 @@ enum ShiftActivity {
         }
         guard let start, let category = data?["category"] as? String,
               let since = data?["since"] as? String, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
-        let state = ShiftAttributes.ContentState(category: category, since: since)
+        // Der ursprüngliche Beginn identifiziert die Aktivität auch nach einer Pause.
+        let timerStart = (data?["timerStart"] as? NSNumber).map { Date(timeIntervalSince1970: $0.doubleValue / 1000) }
+        let state = ShiftAttributes.ContentState(category: category, since: since,
+                                                 timerStart: timerStart, frozen: data?["frozen"] as? String)
         let content = ActivityContent(state: state, staleDate: nil)
         if let current {
             if current.content.state != state { await current.update(content) }

@@ -21,7 +21,7 @@ internal class ShiftNotification(private val context: Context) {
     fun cancel() = manager.cancel(notificationId)
 
     @Suppress("DEPRECATION")
-    fun show(start: Long, category: String, since: String) {
+    fun show(start: Long, category: String, since: String, timerStart: Long?, frozen: String?) {
         if (!manager.areNotificationsEnabled()) return
         val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
@@ -39,12 +39,13 @@ internal class ShiftNotification(private val context: Context) {
         // Der Chronometer erwartet die Zeit seit dem Gerätestart inklusive
         // Tiefschlaf. Die gespeicherte Startzeit ist dagegen eine Kalenderzeit.
         // Android zählt anschließend selbst weiter, ohne Hintergrunddienst.
-        val elapsed = (System.currentTimeMillis() - start).coerceAtLeast(0L)
+        val elapsed = (System.currentTimeMillis() - (timerStart ?: start)).coerceAtLeast(0L)
         val time = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(start))
         val panel = RemoteViews(context.packageName, R.layout.shift_notification).apply {
             setTextViewText(R.id.shift_category, category)
             setTextViewText(R.id.shift_since, context.getString(R.string.shift_since_short, time))
-            setChronometer(R.id.shift_elapsed, SystemClock.elapsedRealtime() - elapsed, null, true)
+            setChronometer(R.id.shift_elapsed, SystemClock.elapsedRealtime() - elapsed, null, frozen == null)
+            if (frozen != null) setTextViewText(R.id.shift_elapsed, frozen)
         }
         val openApp = PendingIntent.getActivity(
             context, 0, Intent(context, MainActivity::class.java).apply {

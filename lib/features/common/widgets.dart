@@ -254,6 +254,7 @@ class ShiftTile extends ConsumerWidget {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
+                    if(shift.breakSeconds>0) Text('${s.pause} · ${formatElapsed(Duration(seconds:shift.breakSeconds))}'),
                     if (shift.recordedOvertime > 0)
                       Text('${s.overtimeLabel}: ${formatMinutesAsClock(shift.recordedOvertime)}'),
                     if (shift.note.isNotEmpty)
